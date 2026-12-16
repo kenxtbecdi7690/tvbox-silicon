@@ -1,0 +1,54 @@
+# Compiles the Swift of a change on a GitHub Mac and runs its tests. Lives on this branch of the fork only, never in a
+# pull request. Results go to the run's summary and to the ci/mac-result branch.
+name: Mac check
+on:
+  push:
+    branches: [ci/mac-check]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: mac-check, cancel-in-progress: true }
+jobs:
+  mac:
+    runs-on: macos-26
+    timeout-minutes: 150
+    env: { MPV_SLICES: macos-arm64, VERIFY_DIRECT: '1' }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Choose the newest Xcode
+        run: |
+          mkdir -p out
+          app=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1); sudo xcode-select -s "$app"
+          { sw_vers; xcodebuild -version; swift --version; } 2>&1 | tee out/0-tools.txt
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/Library/Caches/tvbox-ffmpeg
+            ~/Library/Caches/tvbox-libass
+            ~/Library/Caches/tvbox-sherpa-onnx
+            ~/Library/Caches/tvbox-mpv
+          key: media-${{ hashFiles('Scripts/build-apple-*.sh', 'Vendor/MPV/patches/**') }}
+      - name: Media libraries
+        run: |
+          set -o pipefail
+          for part in ffmpeg libass sherpa-onnx mpv; do echo "== $part"; "Scripts/build-apple-$part.sh" 2>&1 | tail -40; done 2>&1 | tee out/1-libraries.txt
+      - name: TVCore compiles
+        run: set -o pipefail; swift build --target TVCore 2>&1 | tail -120 | tee out/2-core.txt
+      - name: Sign-in tests
+        if: ${{ !cancelled() }}
+        run: set -o pipefail; swift test --filter 'novelSource|NovelSignIn' 2>&1 | tail -160 | tee out/3-tests.txt
+      - name: Mac app compiles
+        if: ${{ !cancelled() }}
+        run: |
+          set -o pipefail
+          { Scripts/build-apple-aether.sh && Scripts/build-java-host.sh && Scripts/build-script-host.sh && Scripts/build-python-host.sh; } 2>&1 | tail -60 | tee out/4-hosts.txt || true
+          xcodebuild -project TVBox.xcodeproj -scheme TVBox-macOS -destination 'platform=macOS,arch=arm64' -derivedDataPath build/check CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES build 2>&1 > build/app.log || status=$?
+          { grep -E 'error:|warning:.*Novel|BUILD (SUCCEEDED|FAILED)' build/app.log || tail -40 build/app.log; } | sort -u | head -80 | tee out/5-app.txt
+          exit "${status:-0}"
+      - name: Keep the results
+        if: ${{ always() }}
+        run: |
+          echo "job: ${{ job.status }} · commit ${GITHUB_SHA}" > out/result.txt
+          for file in out/*.txt; do { echo "### $file"; echo '```'; tail -40 "$file"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"; done
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git checkout --orphan ci/mac-result; git rm -rfq --cached . ; git add -f out; git commit -qm "Mac check of ${GITHUB_SHA}"; git push -fq origin ci/mac-result
