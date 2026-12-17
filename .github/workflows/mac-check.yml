@@ -10,7 +10,7 @@ permissions:
 concurrency: { group: mac-check, cancel-in-progress: true }
 jobs:
   mac:
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 150
     env: { MPV_SLICES: macos-arm64, VERIFY_DIRECT: '1' }
     steps:
@@ -27,7 +27,7 @@ jobs:
             ~/Library/Caches/tvbox-libass
             ~/Library/Caches/tvbox-sherpa-onnx
             ~/Library/Caches/tvbox-mpv
-          key: media-${{ hashFiles('Scripts/build-apple-*.sh', 'Vendor/MPV/patches/**') }}
+          key: media-27-${{ hashFiles('Scripts/build-apple-*.sh', 'Vendor/MPV/patches/**') }}
       - name: Media libraries
         run: |
           set -o pipefail
