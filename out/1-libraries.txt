@@ -1,0 +1,68 @@
+== ffmpeg
+warning: refs/tags/n8.1.3 23151b11c75aa44d9ab8db796a53c76acf00f6c0 is not a commit!
+warning: refs/tags/1.5.4 191bdda98ec3c68137754dc97da1db34043d7cd4 is not a commit!
+FFmpeg macos-arm64 built
+FFmpeg macos-x86_64 built
+FFmpeg ios built
+FFmpeg ios-simulator built
+FFmpeg tvos built
+FFmpeg tvos-simulator built
+FFmpeg 8.1.3: /Users/runner/Library/Caches/tvbox-ffmpeg/34a6d25da06ddfec/FFmpeg.xcframework
+== libass
+warning: refs/tags/0.17.5 64ebcac709d949e6059bdacf5356c3af7848e8e5 is not a commit!
+warning: refs/tags/VER-2-15-0 631ee12ce7693c9ba9ea33f0235da99218045420 is not a commit!
+warning: refs/tags/15.1.0 6e3d4f80f4921fe908df96aeb98a839de86c2f9d is not a commit!
+warning: refs/tags/v1.0.18 53ea4b3a5e8220b47eadb833f5c8fad4bfc0bf2b is not a commit!
+libass macos-arm64 built
+libass macos-x86_64 built
+libass ios built
+libass ios-simulator built
+libass tvos built
+libass tvos-simulator built
+libass 0.17.5: /Users/runner/Library/Caches/tvbox-libass/e4ef8be47dcc625f/LibASS.xcframework
+== sherpa-onnx
+to suppress it.
+
+CMake Warning (deprecated) at /Users/runner/Library/Caches/tvbox-sherpa-onnx/work/sherpa-onnx-v2.0.4/toolchains/ios.toolchain.cmake:132 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /Users/runner/Library/Caches/tvbox-sherpa-onnx/work/build-SIMULATORARM64/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+  /Users/runner/Library/Caches/tvbox-sherpa-onnx/work/build-SIMULATORARM64/CMakeFiles/CMakeScratch/TryCompile-40deXn/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from distutils.sysconfig import get_python_lib; print(get_python_lib())
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'distutils'
+Use static lib: /Users/runner/Library/Caches/tvbox-sherpa-onnx/work/onnxruntime-ios-1.28.2/onnxruntime.xcframework/ios-arm64_x86_64-simulator/onnxruntime.framework/onnxruntime
+CMake Warning (deprecated) at /Users/runner/Library/Caches/tvbox-sherpa-onnx/work/sherpa-onnx-v2.0.4/toolchains/ios.toolchain.cmake:132 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  /Users/runner/Library/Caches/tvbox-sherpa-onnx/work/build-SIMULATORARM64/CMakeFiles/4.5.1/CMakeSystem.cmake:8 (include)
+  /Users/runner/Library/Caches/tvbox-sherpa-onnx/work/build-SIMULATORARM64/CMakeFiles/CMakeScratch/TryCompile-Q1fOzs/CMakeLists.txt:7 (project)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from distutils.sysconfig import get_python_lib; print(get_python_lib())
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'distutils'
+Built sherpa-onnx 2.0.4 with ONNX Runtime 1.28.2: /Users/runner/Library/Caches/tvbox-sherpa-onnx/1fb9e8e084fef5dc/SherpaOnnx.xcframework
+== mpv
+warning: refs/tags/v7.360.1 719cc95244a1f1d648dd72459822e026e6530f22 is not a commit!
+warning: refs/tags/v0.41.0 2c219aa822df18a1b7fd9abe3e151cd93ad67307 is not a commit!
+mpv macos-arm64 built
+mpv 0.41.0: /Users/runner/Library/Caches/tvbox-mpv/553acbcd143b8d50-macos-arm64/MPV.xcframework

@@ -1,0 +1,120 @@
+[0;36m245 |[0;0m         task = Task {
+    [0;36m|[0;0m                     |- [1;39mnote: [1;39m'self' implicitly strongly captured here[0;0m
+    [0;36m|[0;0m                     `- [1;39mnote: [1;39madd 'self' as a capture list item to silence[0;0m
+[0;36m246 |[0;0m             defer { task = nil }
+[0;36m247 |[0;0m             do {
+[0;36m248 |[0;0m                 try await Self.fetch { [weak self] done, total in
+    [0;36m|[0;0m                                              |- [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+    [0;36m|[0;0m                                              `- [1;39mnote: [1;39mexplicitly assign the capture list item to silence[0;0m
+[0;36m249 |[0;0m                     Task { @MainActor in
+[0;36m250 |[0;0m                         guard let self, case .downloading = self.state else { return }
+
+/Users/runner/work/tvbox-silicon/tvbox-silicon/Sources/TVCore/LivePluginCatalog.swift:165:46: [1;33mwarning: [1;39mleft side of nil coalescing operator '??' has non-optional type '[String : JSONValue]?', so the right side is never used[0;0m
+[0;36m163 |[0;0m             let rooms = (section["items"]?.array ?? []).compactMap { item -> LiveRoom? in
+[0;36m164 |[0;0m                 guard let item = item.object else { return nil }
+[0;36m165 |[0;0m                 return ([4;39mitem["room"]?.object[0;0m ?? item).flatMap { self.room(platform, $0, area: title) }
+    [0;36m|[0;0m                                              `- [1;33mwarning: [1;39mleft side of nil coalescing operator '??' has non-optional type '[String : JSONValue]?', so the right side is never used[0;0m
+[0;36m166 |[0;0m             }
+[0;36m167 |[0;0m             let target = section["seeAllTarget"]?.object
+
+/Users/runner/work/tvbox-silicon/tvbox-silicon/Sources/TVCore/LivePlugins.swift:313:52: [1;33mwarning: [1;39mcapture of 'defaults' with non-Sendable type 'UserDefaults' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+[0;36m311 |[0;0m         // once, and they wait for the view graph, which the main thread may hold while a row reads `installed(_:)`.
+[0;36m312 |[0;0m         // Writing under the lock froze the app while installing a plugin.
+[0;36m313 |[0;0m         if let data { saving.async { [defaults] in defaults.set(data, forKey: Self.key) } }
+    [0;36m|[0;0m                                                    `- [1;33mwarning: [1;39mcapture of 'defaults' with non-Sendable type 'UserDefaults' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+[0;36m314 |[0;0m         NotificationCenter.default.post(name: Self.changed, object: nil)
+[0;36m315 |[0;0m     }
+
+/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSUserDefaults.h:144:12: [1;39mnote: [1;39mclass 'UserDefaults' does not conform to the 'Sendable' protocol[0;0m
+[0;36m142 |[0;0m /// - An app can modify settings for one of its app extensions.
+[0;36m143 |[0;0m /// - An app can modify settings for an app group to which it belongs.
+[0;36m144 |[0;0m @interface NSUserDefaults : NSObject {
+    [0;36m|[0;0m            `- [1;39mnote: [1;39mclass 'UserDefaults' does not conform to the 'Sendable' protocol[0;0m
+[0;36m145 |[0;0m @private
+[0;36m146 |[0;0m     id _kvo_;
+
+[#ImplicitStrongCapture]: <https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture>
+[#SendableClosureCaptures]: <https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures>
+[816 / 822] TVCore
+[817 / 822] TVCore
+/Users/runner/work/tvbox-silicon/tvbox-silicon/Sources/TVCore/StreamPrecache.swift:158:27: [1;33mwarning: [1;39mresult of call to 'precache(_:prefix:)' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m156 |[0;0m         guard text.contains("#EXTINF") else { return }
+[0;36m157 |[0;0m         for segment in session.mediaAddresses(Self.segmentCount) {
+[0;36m158 |[0;0m             await session.precache(segment, prefix: nil)
+    [0;36m|[0;0m                           `- [1;33mwarning: [1;39mresult of call to 'precache(_:prefix:)' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m159 |[0;0m         }
+[0;36m160 |[0;0m     }
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+[818 / 822] TVCore
+/Users/runner/work/tvbox-silicon/tvbox-silicon/Sources/TVCore/CloudDevice.swift:127:16: [1;33mwarning: [1;39m'init(cString:)' is deprecated: Use String(decoding: array, as: UTF8.self) instead, after truncating the null termination.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m125 |[0;0m         var buffer = [CChar](repeating: 0, count: size)
+[0;36m126 |[0;0m         guard sysctlbyname(name, &buffer, &size, nil, 0) == 0 else { return "" }
+[0;36m127 |[0;0m         return String(cString: buffer)
+    [0;36m|[0;0m                `- [1;33mwarning: [1;39m'init(cString:)' is deprecated: Use String(decoding: array, as: UTF8.self) instead, after truncating the null termination.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m128 |[0;0m     }
+[0;36m129 |[0;0m }
+
+/Users/runner/work/tvbox-silicon/tvbox-silicon/Sources/TVCore/CloudPosters.swift:232:26: [1;33mwarning: [1;39mtrailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning[0;0m
+[0;36m230 |[0;0m         // A year in the name must agree; without one, only a lone result is taken.
+[0;36m231 |[0;0m         if best == nil, !name.title.contains(where: \.isCJK), let first = results.first,
+[0;36m232 |[0;0m            name.year.map { first.year == $0 } ?? (results.count == 1), !(name.isSeries && first.mediaType == .movie) {
+    [0;36m|[0;0m                          `- [1;33mwarning: [1;39mtrailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning[0;0m
+[0;36m233 |[0;0m             best = (0, first)
+[0;36m234 |[0;0m         }
+
+/Users/runner/work/tvbox-silicon/tvbox-silicon/Sources/TVCore/CloudStreams.swift:811:36: [1;33mwarning: [1;39mimmutable value 'end' was never used; consider replacing with '_' or removing it[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+ [0;36m809 |[0;0m                 }
+ [0;36m810 |[0;0m                 var got = received()
+ [0;36m811 |[0;0m                 guard flowing, let end, got > from - first else {
+     [0;36m|[0;0m                                    `- [1;33mwarning: [1;39mimmutable value 'end' was never used; consider replacing with '_' or removing it[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+ [0;36m812 |[0;0m                     // A drive sometimes answers a range with no bytes, or fewer than it says: the next try gets them.
+ [0;36m813 |[0;0m                     if status == 206, cut < 2 {
+
+/Users/runner/work/tvbox-silicon/tvbox-silicon/Sources/TVCore/ComicArchives.swift:86:27: [1;33mwarning: [1;39m'where' only applies to the second pattern match in this 'case'[0;0m
+ [0;36m84 |[0;0m             // libarchive has no solid RAR 4 (its stored pages read above all the same).
+ [0;36m85 |[0;0m             throw ComicArchiveError.solidRar4
+ [0;36m86 |[0;0m         case [4;39m.rar4[0;0m, [4;39m.rar5[0;0m where [4;39m!index.solid[0;0m:
+    [0;36m|[0;0m              |      |     `- [1;33mwarning: [1;39m'where' only applies to the second pattern match in this 'case'[0;0m
+    [0;36m|[0;0m              |      `- [1;39mnote: [1;39mdisambiguate by adding a line break between them if this is desired[0;0m
+    [0;36m|[0;0m              `- [1;39mnote: [1;39mduplicate the 'where' on both patterns to check both patterns[0;0m
+ [0;36m87 |[0;0m             return try await ComicLibArchive.unpackAlone(entry, of: index, in: bytes)
+ [0;36m88 |[0;0m         default:
+
+/Users/runner/work/tvbox-silicon/tvbox-silicon/Sources/TVCore/ComicArchives.swift:106:33: [1;33mwarning: [1;39m'where' only applies to the second pattern match in this 'case'[0;0m
+[0;36m104 |[0;0m             return bytes.slice(start, entry.size)
+[0;36m105 |[0;0m         case .rar4 where index.solid: throw ComicArchiveError.solidRar4
+[0;36m106 |[0;0m         case .zip, [4;39m.rar4[0;0m, [4;39m.rar5[0;0m where [4;39m!index.solid[0;0m:
+    [0;36m|[0;0m                    |      |     `- [1;33mwarning: [1;39m'where' only applies to the second pattern match in this 'case'[0;0m
+    [0;36m|[0;0m                    |      `- [1;39mnote: [1;39mdisambiguate by adding a line break between them if this is desired[0;0m
+    [0;36m|[0;0m                    `- [1;39mnote: [1;39mduplicate the 'where' on both patterns to check both patterns[0;0m
+[0;36m107 |[0;0m             let file = ComicCache.folder("Nested", key + "|\(bytes.size)").appending(component: "archive")
+[0;36m108 |[0;0m             if let size = try? file.resourceValues(forKeys: [.fileSizeKey]).fileSize, Int64(size) == entry.size { return try LocalFileBytes(file) }
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+[819 / 822] TVCore
+[820 / 822] TVCore
+[820 / 822]
+[820 / 822] TVCore
+/Users/runner/work/tvbox-silicon/tvbox-silicon/Sources/TVCore/DouyuLiveChat.swift:28:97: [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+[0;36m20 |[0;0m     public func start(_ handler: @escaping LiveChatHandler) {
+[0;36m21 |[0;0m         lock.withLock { self.handler = handler }
+[0;36m22 |[0;0m         Task {
+   [0;36m|[0;0m              |- [1;39mnote: [1;39m'self' implicitly strongly captured here[0;0m
+   [0;36m|[0;0m              `- [1;39mnote: [1;39madd 'self' as a capture list item to silence[0;0m
+[0;36m23 |[0;0m             var request = URLRequest(url: URL(string: "wss://danmuproxy.douyu.com:8506/")!)
+[0;36m24 |[0;0m             request.setValue(LiveHTTP.desktopAgent, forHTTPHeaderField: "User-Agent")
+   [0;36m:[0;0m
+[0;36m26 |[0;0m             Diagnostics.shared.record(.info, "live.chat", "douyu room=\(room) connecting")
+[0;36m27 |[0;0m             await link.open(request, greeting: [Self.packet("type@=loginreq/roomid@=\(room)/"), Self.packet("type@=joingroup/rid@=\(room)/gid@=-9999/")],
+[0;36m28 |[0;0m                             heartbeat: Self.packet("type@=mrkl/"), every: .seconds(45)) { [weak self] in self?.read($0) }
+   [0;36m|[0;0m                                                                                                 |- [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+   [0;36m|[0;0m                                                                                                 `- [1;39mnote: [1;39mexplicitly assign the capture list item to silence[0;0m
+[0;36m29 |[0;0m         }
+[0;36m30 |[0;0m     }
+
+[#ImplicitStrongCapture]: <https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture>
+[821 / 822] TVCore
+[822 / 822] TVCore
+Build complete! (286.10 sec)

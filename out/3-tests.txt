@@ -1,0 +1,160 @@
+[70 / 88] TVCoreTests-product
+/Users/runner/work/tvbox-silicon/tvbox-silicon/Tests/TVCoreTests/MusicOwnCompatibilityTests.swift:80:33: [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'try (payload as NSData).decompressed(using: .lzfse) as Data' never equals 'nil' (from macro 'require')[0;0m
+ [0;36m78 |[0;0m         ledger.note(favorites.syncValues, now: Date())
+ [0;36m79 |[0;0m         let payload = try #require(CloudSync.encode(ledger))
+ [0;36m80 |[0;0m         let json = try #require([4;39mtry (payload as NSData).decompressed(using: .lzfse) as Data[0;0m)
+    [0;36m|[0;0m                                 `- [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'try (payload as NSData).decompressed(using: .lzfse) as Data' never equals 'nil' (from macro 'require')[0;0m
+ [0;36m81 |[0;0m         let old = try JSONDecoder().decode(OldLedger.self, from: json)
+ [0;36m82 |[0;0m         #expect(Set(old.records.compactMap { if case .music(let track)? = $0.value.value { track.title } else { nil } }) == ["Catalog", "Older"])
+
+/Users/runner/work/tvbox-silicon/tvbox-silicon/Tests/TVCoreTests/MusicTTMLSearchTests.swift:126:59: [1;33mwarning: [1;39mresult of call to 'search(query:)' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m124 |[0;0m     let task = Task {
+[0;36m125 |[0;0m         withUnsafeCurrentTask { $0?.cancel() }
+[0;36m126 |[0;0m         try await MusicTTMLSearchService(transport: idle).search(query: "rain")
+    [0;36m|[0;0m                                                           `- [1;33mwarning: [1;39mresult of call to 'search(query:)' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m127 |[0;0m     }
+[0;36m128 |[0;0m     do { _ = try await task.value; Issue.record("Expected cancellation") }
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+[71 / 88] TVCoreTests-product
+[73 / 88] TVCoreTests-product
+[74 / 88] TVCoreTests-product
+/Users/runner/work/tvbox-silicon/tvbox-silicon/Tests/TVCoreTests/StreamPrecacheTests.swift:110:9: [1;33mwarning: [1;39mno 'async' operations occur within 'await' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m108 |[0;0m         let second = source.url.appending(path: "E02.mp4")
+[0;36m109 |[0;0m         await precache.warm(first, headers: [:])
+[0;36m110 |[0;0m         await #expect(await precache.served(first) != nil)
+    [0;36m|[0;0m         `- [1;33mwarning: [1;39mno 'async' operations occur within 'await' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m111 |[0;0m         await precache.warm(second, headers: [:])
+[0;36m112 |[0;0m         await #expect(await precache.served(second) != nil)
+
+/Users/runner/work/tvbox-silicon/tvbox-silicon/Tests/TVCoreTests/StreamPrecacheTests.swift:112:9: [1;33mwarning: [1;39mno 'async' operations occur within 'await' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m110 |[0;0m         await #expect(await precache.served(first) != nil)
+[0;36m111 |[0;0m         await precache.warm(second, headers: [:])
+[0;36m112 |[0;0m         await #expect(await precache.served(second) != nil)
+    [0;36m|[0;0m         `- [1;33mwarning: [1;39mno 'async' operations occur within 'await' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m113 |[0;0m         await #expect(await precache.served(first) == nil)
+[0;36m114 |[0;0m     }
+
+/Users/runner/work/tvbox-silicon/tvbox-silicon/Tests/TVCoreTests/StreamPrecacheTests.swift:113:9: [1;33mwarning: [1;39mno 'async' operations occur within 'await' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m111 |[0;0m         await precache.warm(second, headers: [:])
+[0;36m112 |[0;0m         await #expect(await precache.served(second) != nil)
+[0;36m113 |[0;0m         await #expect(await precache.served(first) == nil)
+    [0;36m|[0;0m         `- [1;33mwarning: [1;39mno 'async' operations occur within 'await' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m114 |[0;0m     }
+[0;36m115 |[0;0m 
+
+[#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
+/Users/runner/work/tvbox-silicon/tvbox-silicon/Tests/TVCoreTests/PlaybackHistoryTests.swift:270:9: [1;33mwarning: [1;39minitialization of immutable value 'siteB' was never used; consider replacing with assignment to '_' or removing it[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m268 |[0;0m     let subB = URL(string: "https://b.example/sub.json")!
+[0;36m269 |[0;0m     let siteA = Site(key: "sourceA", name: "Source A", type: 1, api: "https://a.example/api", raw: [:])
+[0;36m270 |[0;0m     let siteB = Site(key: "sourceB", name: "Source B", type: 1, api: "https://b.example/api", raw: [:])
+    [0;36m|[0;0m         `- [1;33mwarning: [1;39minitialization of immutable value 'siteB' was never used; consider replacing with assignment to '_' or removing it[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m271 |[0;0m     let videoA = Video(id: "vA", name: "龙飞凤舞", year: "2014", episodes: [Episode(id: "0-12", name: "第012集", address: "a", flag: "line")])
+[0;36m272 |[0;0m     let episodeA = videoA.episodes[0]
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+[75 / 88] TVCoreTests-product
+[77 / 88] TVCoreTests-product
+[78 / 88] TVCoreTests-product
+/Users/runner/work/tvbox-silicon/tvbox-silicon/Tests/TVCoreTests/MusicOnlineTTMLTests.swift:356:9: [1;33mwarning: [1;39mconstant 'firstRequest' inferred to have type 'Void?', which may be unexpected[0;0m
+[0;36m354 |[0;0m     }
+[0;36m355 |[0;0m     var iterator = started.stream.makeAsyncIterator()
+[0;36m356 |[0;0m     let firstRequest = await iterator.next()
+    [0;36m|[0;0m         |- [1;33mwarning: [1;39mconstant 'firstRequest' inferred to have type 'Void?', which may be unexpected[0;0m
+    [0;36m|[0;0m         `- [1;39mnote: [1;39madd an explicit type annotation to silence this warning[0;0m
+[0;36m357 |[0;0m     #expect(firstRequest != nil)
+[0;36m358 |[0;0m     task.cancel()
+
+/Users/runner/work/tvbox-silicon/tvbox-silicon/Tests/TVCoreTests/MusicOnlineTTMLTests.swift:661:9: [1;33mwarning: [1;39mconstant 'firstRequest' inferred to have type 'Void?', which may be unexpected[0;0m
+[0;36m659 |[0;0m     defer { watchdog.cancel() }
+[0;36m660 |[0;0m     var iterator = started.stream.makeAsyncIterator()
+[0;36m661 |[0;0m     let firstRequest = await iterator.next()
+    [0;36m|[0;0m         |- [1;33mwarning: [1;39mconstant 'firstRequest' inferred to have type 'Void?', which may be unexpected[0;0m
+    [0;36m|[0;0m         `- [1;39mnote: [1;39madd an explicit type annotation to silence this warning[0;0m
+[0;36m662 |[0;0m     #expect(firstRequest != nil)
+[0;36m663 |[0;0m     task.cancel()
+/Users/runner/work/tvbox-silicon/tvbox-silicon/Tests/TVCoreTests/CloudStreamsTests.swift:529:21: [1;33mwarning: [1;39mcapture of 'send' with non-Sendable type '(Int) -> ()' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+[0;36m527 |[0;0m                     }
+[0;36m528 |[0;0m                     client.urlProtocol(self, didLoad: body.subdata(in: at..<min(end, at + piece)))
+[0;36m529 |[0;0m                     send(at + piece)
+    [0;36m|[0;0m                     |- [1;33mwarning: [1;39mcapture of 'send' with non-Sendable type '(Int) -> ()' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+    [0;36m|[0;0m                     `- [1;39mnote: [1;39ma function type must be marked '@Sendable' to conform to 'Sendable'[0;0m
+[0;36m530 |[0;0m                 }
+[0;36m531 |[0;0m             }
+
+/Users/runner/work/tvbox-silicon/tvbox-silicon/Tests/TVCoreTests/CloudStreamsTests.swift:520:18: [1;33mwarning: [1;39mconcurrently-executed local function 'send' must be marked as '@Sendable'[0;0m
+[0;36m518 |[0;0m             let body = data.subdata(in: range), piece = 128 * 1024
+[0;36m519 |[0;0m             let end = breaks > 0 ? body.count / 2 : body.count
+[0;36m520 |[0;0m             func send(_ at: Int) {
+    [0;36m|[0;0m                  `- [1;33mwarning: [1;39mconcurrently-executed local function 'send' must be marked as '@Sendable'[0;0m
+[0;36m521 |[0;0m                 DispatchQueue.global().asyncAfter(deadline: .now() + .milliseconds(3)) { [self] in
+[0;36m522 |[0;0m                     guard let client = self.client else { return }
+
+/Users/runner/work/tvbox-silicon/tvbox-silicon/Tests/TVCoreTests/CloudSyncTests.swift:150:49: [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'CloudSync.encode(legacy)' never equals 'nil' (from macro 'require')[0;0m
+[0;36m148 |[0;0m     var legacy = CloudSyncLedger<PlaybackHistoryEntry>()
+[0;36m149 |[0;0m     legacy.note([old.id: old], now: start.addingTimeInterval(120))
+[0;36m150 |[0;0m     cloud.values["sync.history"] = try #require([4;39mCloudSync.encode(legacy)[0;0m)
+    [0;36m|[0;0m                                                 `- [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'CloudSync.encode(legacy)' never equals 'nil' (from macro 'require')[0;0m
+[0;36m151 |[0;0m     phone.sync.flush(now: start.addingTimeInterval(150))
+[0;36m152 |[0;0m     mac.sync.flush(now: start.addingTimeInterval(180))
+
+[#SendableClosureCaptures]: <https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures>
+[79 / 88] TVBoxProbe-product
+[80 / 88] TVBoxProbe-product
+[81 / 88] TVBoxProbe-product
+[82 / 88] TVCoreTests-product
+/Users/runner/work/tvbox-silicon/tvbox-silicon/Tests/TVCoreTests/RemuxTests.swift:827:41: [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'MP4Boxes(try await fetch(folder.appending(path: names[index]))).span(defaultDuration: header.defaultDuration)' never equals 'nil' (from macro 'require')[0;0m
+ [0;36m825 |[0;0m         var spans: [Int: (start: Int64, end: Int64)] = [:]
+ [0;36m826 |[0;0m         for index in [0, 4, 1, 5] + Array(names.indices) where spans[index] == nil {
+ [0;36m827 |[0;0m             spans[index] = try #require([4;39mMP4Boxes(try await fetch(folder.appending(path: names[index]))).span(defaultDuration: header.defaultDuration)[0;0m)
+     [0;36m|[0;0m                                         `- [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'MP4Boxes(try await fetch(folder.appending(path: names[index]))).span(defaultDuration: header.defaultDuration)' never equals 'nil' (from macro 'require')[0;0m
+ [0;36m828 |[0;0m         }
+ [0;36m829 |[0;0m         Remux.stop(master)
+
+/Users/runner/work/tvbox-silicon/tvbox-silicon/Tests/TVCoreTests/RemuxTests.swift:975:108: [1;33mwarning: [1;39mmain actor-isolated property 'assetTrack' can not be referenced from a nonisolated context[0;0m
+ [0;36m973 |[0;0m         player.play()
+ [0;36m974 |[0;0m         for _ in 0..<100 where (item.presentationSize == .zero || item.status == .unknown) && item.status != .failed { try? await Task.sleep(for: .milliseconds(100)) }
+ [0;36m975 |[0;0m         let result = (item.status, item.duration.seconds, item.presentationSize, item.tracks.contains { $0.assetTrack?.mediaType == .video })
+     [0;36m|[0;0m                                                                                                            `- [1;33mwarning: [1;39mmain actor-isolated property 'assetTrack' can not be referenced from a nonisolated context[0;0m
+ [0;36m976 |[0;0m         player.replaceCurrentItem(with: nil)
+ [0;36m977 |[0;0m         return result
+
+/Applications/Xcode_27.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk/System/Library/Frameworks/AVFoundation.framework/Headers/AVPlayerItemTrack.h:45:57: [1;39mnote: [1;39mproperty declared here[0;0m
+ [0;36m43 |[0;0m 	notification queue.  By default, this queue is the main queue.
+ [0;36m44 |[0;0m */
+ [0;36m45 |[0;0m @property (nonatomic, readonly, nullable) AVAssetTrack *assetTrack;
+    [0;36m|[0;0m                                                         `- [1;39mnote: [1;39mproperty declared here[0;0m
+ [0;36m46 |[0;0m 
+ [0;36m47 |[0;0m /*!
+/Users/runner/work/tvbox-silicon/tvbox-silicon/Tests/TVCoreTests/ProgramGuideRequestTests.swift:43:107: [1;33mwarning: [1;39mconverting non-Sendable function value to '@Sendable @convention(block) () -> Void' may introduce data races[0;0m
+ [0;36m41 |[0;0m         }
+ [0;36m42 |[0;0m         // A slow server: the answer comes after a while, unless the request was given up.
+ [0;36m43 |[0;0m         if url.path.contains("slow") { DispatchQueue.global().asyncAfter(deadline: .now() + 0.4, execute: answer) } else { answer() }
+    [0;36m|[0;0m                                                                                                           `- [1;33mwarning: [1;39mconverting non-Sendable function value to '@Sendable @convention(block) () -> Void' may introduce data races[0;0m
+ [0;36m44 |[0;0m     }
+ [0;36m45 |[0;0m     override func stopLoading() { stopped.withLock { isStopped = true } }
+[83 / 88] TVCoreTests-product
+[84 / 88] TVCoreTests-product
+[85 / 88] TVCoreTests-product
+[86 / 88] TVCoreTests-product
+Build complete! (325.63 sec)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Test novelSourceListsKeepTheirOwnName() started.
+◇ Test novelSourceSignInScriptGoesOnAfterItsPage() started.
+◇ Test novelSourceSignsInWithItsForm() started.
+◇ Test novelSourceSignsInOnItsWebsite() started.
+◇ Test novelSourceSavesExploreFiltersAndOpensItsLoginBrowser() started.
+◇ Test novelSourceListIsRecognised() started.
+◇ Test novelExploreScriptFetchesAPageTemplateWithoutAPage() started.
+◇ Test novelSourceWithoutSignIn() started.
+✔ Test novelSourceListsKeepTheirOwnName() passed after 0.007 seconds.
+✔ Test novelSourceWithoutSignIn() passed after 0.007 seconds.
+✔ Test novelSourceListIsRecognised() passed after 0.009 seconds.
+✔ Test novelSourceSignsInOnItsWebsite() passed after 0.209 seconds.
+✔ Test novelSourceSignInScriptGoesOnAfterItsPage() passed after 0.213 seconds.
+✔ Test novelExploreScriptFetchesAPageTemplateWithoutAPage() passed after 0.283 seconds.
+✔ Test novelSourceSavesExploreFiltersAndOpensItsLoginBrowser() passed after 0.290 seconds.
+✔ Test novelSourceSignsInWithItsForm() passed after 0.566 seconds.
+✔ Test run with 8 tests in 0 suites passed after 0.566 seconds.

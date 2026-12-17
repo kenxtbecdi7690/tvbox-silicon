@@ -1,0 +1,8 @@
+Building YXAether for iOS
+Building YXAether for iOS Simulator
+Building YXAether for tvOS
+Building YXAether for tvOS Simulator
+Building YXAether for macOS
+AetherEngine built: /Users/runner/Library/Caches/tvbox-aether/a372999146d09765
+Downloading Node.js v26.13.0 for the Mac (once per Mac)
+Install uv, or set PYTHON_HOME to a relocatable python-build-standalone prefix.
