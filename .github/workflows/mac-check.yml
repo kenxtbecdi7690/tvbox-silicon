@@ -72,6 +72,13 @@ jobs:
           xcodegen generate >> build/hosts.log 2>&1; echo "xcodegen -> $?" >> out/5-mac-app.txt
           xcodebuild -project TVBox.xcodeproj -scheme TVBox-macOS -destination 'platform=macOS,arch=arm64' -derivedDataPath build/check CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES build > build/app.log 2>&1 </dev/null; code=$?
           { echo "app $code"; grep -E 'error:' build/app.log | sort -u | head -40; tail -3 build/app.log; } >> out/5-mac-app.txt; cat out/5-mac-app.txt
+          # #7857: the disc image tests with the change, then the new test against main's DiscImage.swift.
+          swift test --filter DiscImageTests > build/disc-after.log 2>&1 </dev/null; echo "disc after -> $?" >> out/5-mac-app.txt
+          grep -E '✔|✘|error:|Test run with|passed after|failed after' build/disc-after.log | tail -30 > out/9-disc-after.txt
+          cp .github/mac-check/base7857/DiscImage.swift Sources/TVCore/DiscImage.swift
+          swift test --filter aMisreadFirstPacketIsNotEncryption > build/disc-before.log 2>&1 </dev/null; echo "disc before -> $?" >> out/5-mac-app.txt
+          grep -E '✔|✘|error:|Test run with|Expectation|passed after|failed after' build/disc-before.log | tail -30 > out/9-disc-before.txt
+          git checkout -- Sources/TVCore/DiscImage.swift
           mkdir -p build; tail -120 build/hosts.log > out/6-hosts-tail.txt 2>&1; grep -nE 'error|Error|ERROR|fatal|No such|not found|failed' build/hosts.log | head -60 > out/7-hosts-errors.txt 2>&1; tail -80 build/app.log > out/8-app-tail.txt 2>&1
       - name: Keep the results
         if: ${{ always() }}
