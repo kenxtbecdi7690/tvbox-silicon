@@ -252,4 +252,20 @@ final class PictureTests: XCTestCase {
         line("upnext choose \(pick.label)"); pick.tap(); sleep(3); shot("upnext-2-chosen")
         line("upnext after choosing: \(rows().map { "\($0.label)@\(Int($0.frame.minY))" })")
     }
+
+    /// #7877: More's top-right menu: is Edit Tab Bar in it, and does it open the editor?
+    @MainActor func testMoreEditTabBar() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-qaSection", "more"] + common
+        app.launch(); sleep(25); uncover(app); shot("more-0")
+        let menu = app.descendants(matching: .any)["more.layout"].firstMatch
+        line("more menu \(menu.exists ? "\(menu.frame)" : "not there")")
+        guard menu.exists else { return }
+        menu.tap(); sleep(2); shot("more-1-menu")
+        let edit = app.descendants(matching: .any)["more.editTabBar"].firstMatch
+        line("more edit item \(edit.exists ? "\(edit.frame)" : "not there")")
+        guard edit.exists else { return }
+        edit.tap(); sleep(3); shot("more-2-editor")
+        line("more editor title: \(app.navigationBars.staticTexts.allElementsBoundByIndex.map(\.label))")
+    }
 }
