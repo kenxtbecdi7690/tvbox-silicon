@@ -106,5 +106,25 @@ final class TVDialogUITests: XCTestCase {
         sleep(1); shot("s2-after-downs")
         note("scroll after downs: last on screen \(last.exists && last.isHittable) leave-out focused \(leaveOut.exists && leaveOut.hasFocus)")
     }
+
+    /// #4397: five demo songs playing in Now Playing with Left and Right Change Songs on. Does Right go to the next
+    /// song (after) rather than 10 seconds ahead (before, where the setting isn't there)?
+    func testMusicRemoteSkips() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-qaMusicDemo", "5", "-music.remoteSkipsSongs", "YES", "-qaSection", "Now Playing", "-qaIsolatedData", "1",
+                               "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        let remote = XCUIRemote.shared
+        sleep(20); shot("m0-playing")
+        let titles = ["Hush Room", "Blue Hour", "Still Water", "Glass Tide", "Soft Focus"]
+        func showing() -> String { titles.filter { app.staticTexts[$0].exists }.joined(separator: ",") }
+        note("music first: \(showing())")
+        remote.press(.right); sleep(4); shot("m1-after-right")
+        note("music after right: \(showing())")
+        remote.press(.right); sleep(4); shot("m2-after-second-right")
+        note("music after second right: \(showing())")
+        remote.press(.left); sleep(4); shot("m3-after-left")
+        note("music after left: \(showing())")
+    }
 }
 #endif
