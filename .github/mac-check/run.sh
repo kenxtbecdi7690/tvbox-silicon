@@ -30,7 +30,7 @@ run() { # name test device
   rm -f /tmp/qa/recording
   # While the test holds /tmp/qa/recording, the screen is filmed: a transition too quick for screenshots.
   ( rec=""; i=0; while [ $i -lt 2400 ]; do
-      if [ -f /tmp/qa/recording ] && [ -z "$rec" ]; then xcrun simctl io "$3" recordVideo --codec h264 --force "out/$1/$2.mov" </dev/null >/dev/null 2>&1 & rec=$!; fi
+      if [ -f /tmp/qa/recording ] && [ -z "$rec" ]; then python3 -c 'import os,signal,sys; signal.signal(signal.SIGINT, signal.SIG_DFL); os.execvp(sys.argv[1], sys.argv[1:])' xcrun simctl io "$3" recordVideo --codec h264 --force "out/$1/$2.mov" </dev/null >/dev/null 2>&1 & rec=$!; fi
       if [ ! -f /tmp/qa/recording ] && [ -n "$rec" ]; then kill -INT $rec; wait $rec; rec=""; fi
       sleep 0.1; i=$((i+1)); done ) </dev/null >/dev/null 2>&1 & REC=$!
   xcrun simctl uninstall "$3" com.tvbox.yingxia.qa.pictures >/dev/null 2>&1

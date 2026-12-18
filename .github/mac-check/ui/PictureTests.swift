@@ -235,6 +235,9 @@ final class PictureTests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-qaSection", "music", "-qaMusicDemo", "36", "-qaNowPlaying", "queue", "-qaMute", "1"] + common
         app.launch(); sleep(25); uncover(app); sleep(3); shot("upnext-0")
+        // Music may sit in More: the player opens from the mini player, on the queue (-qaNowPlaying queue).
+        let mini = app.staticTexts["Hush Room"].firstMatch
+        if mini.exists, mini.frame.minY > 500 { mini.tap(); sleep(4); shot("upnext-0b-player") }
         let titles = ["Hush Room", "Blue Hour", "Still Water", "Glass Tide", "Soft Focus", "Night Line", "Red Drift",
                       "Paper Moon", "Low Sun", "Salt Air", "Neon Rain", "Slow Bloom"]
         func rows() -> [XCUIElement] {
