@@ -1,0 +1,11 @@
+name: Swift check
+on: { push: { branches: [ci/swift-check] } }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          swift --version
+          for v in before after; do swiftc -O -o /tmp/$v $v/main.swift; done
+          for v in before after; do for i in 0 1 2 3 4; do /tmp/$v $i 2>&1 | tail -1 | sed "s/^/$v: /"; echo "$v case $i exit ${PIPESTATUS[0]}"; done; done
