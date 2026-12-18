@@ -1,0 +1,126 @@
+===== drpy_js_555电影[V2]
+影视 | 555电影[V2] · javascript · category · device iphone
+QuickJS-ng 0.17 (the app's engine), 256 MB heap, 12 MB stack, 60 s per call
+[log] init
+[log] {"User-Agent":"Mozilla/5.0 (Linux; Android 11; Pixel 5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.91 Mobile Safari/537.36","Referer":"http://127.0.0.1:32987"}
+[log] request:http://127.0.0.1:32987/js/555%E7%94%B5%E5%BD%B1[V2].js|method:GET|body:
+[log] 检测到hostJs,准备执行...
+[log] https://www.555dyy.top
+[log] {"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/95.0.4638.54 Safari/537.36","Referer":"https://www.555dyy.top"}
+[log] request:https://www.555dyy.top|method:GET|body:
+[log] 
+[log] init_test发生错误:Invalid URL: /detail?vod_id=fyid
+[log] video?tid=1&class=&area=&lang=&letter=&year=&by=&limit=20&pg=1
+[log] {"User-Agent":"okhttp/4.1.0","Referer":"/api.php/app//undefined"}
+[log] request:/api.php/app//undefined|method:GET|body:
+[log]     at __host (native)
+    at request (assets://tvbox/prelude.js:221:59)
+    at request (http://127.0.0.1:32987/lib/drpy2.min.js:73:23553)
+    at <eval> (<input>:11:43)
+    at categoryParse (http://127.0.0.1:32987/lib/drpy2.min.js:73:32483)
+    at category (http://127.0.0.1:32987/lib/drpy2.min.js:73:57639)
+    at answer (assets://tvbox/prelude.js:438:50)
+    at call (assets://tvbox/prelude.js:412:50)
+    at <eval> (<call>:1:8)
+
+✗ InternalError: Only HTTP and HTTPS script requests are supported
+  TAIL| [log]
+  TAIL| [log] init_test发生错误:Invalid URL: /detail?vod_id=fyid
+  TAIL| [log] video?tid=1&class=&area=&lang=&letter=&year=&by=&limit=20&pg=1
+  TAIL| [log] {"User-Agent":"okhttp/4.1.0","Referer":"/api.php/app//undefined"}
+  TAIL| [log] request:/api.php/app//undefined|method:GET|body:
+  TAIL| [log]     at __host (native)
+  TAIL| at request (assets://tvbox/prelude.js:221:59)
+  TAIL| at request (http://127.0.0.1:32987/lib/drpy2.min.js:73:23553)
+  TAIL| at <eval> (<input>:11:43)
+  TAIL| at categoryParse (http://127.0.0.1:32987/lib/drpy2.min.js:73:32483)
+  TAIL| at category (http://127.0.0.1:32987/lib/drpy2.min.js:73:57639)
+  TAIL| at answer (assets://tvbox/prelude.js:438:50)
+  TAIL| at call (assets://tvbox/prelude.js:412:50)
+  TAIL| at <eval> (<call>:1:8)
+[log] init
+[log] {"User-Agent":"Mozilla/5.0 (Linux; Android 11; Pixel 5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.91 Mobile Safari/537.36","Referer":"http://127.0.0.1:32987"}
+[log] request:http://127.0.0.1:32987/js/555%E7%94%B5%E5%BD%B1[V2].js|method:GET|body:
+[log] 检测到hostJs,准备执行...
+[log] https://www.555dyy.top
+[log] {"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/95.0.4638.54 Safari/537.36","Referer":"https://www.555dyy.top"}
+[log] request:https://www.555dyy.top|method:GET|body:
+[log] 
+[log] init_test发生错误:Invalid URL: /detail?vod_id=fyid
+[log] video?tid=1&class=&area=&lang=&letter=&year=&by=&limit=20&pg=1
+[log] {"User-Agent":"okhttp/4.1.0","Referer":"/api.php/app//undefined"}
+[log] request:/api.php/app//undefined|method:GET|body:
+[log]     at __host (native)
+    at request (assets://tvbox/prelude.js:221:59)
+    at request (http://127.0.0.1:32987/lib/drpy2.min.js:73:23553)
+    at <eval> (<input>:11:43)
+    at categoryParse (http://127.0.0.1:32987/lib/drpy2.min.js:73:32483)
+    at category (http://127.0.0.1:32987/lib/drpy2.min.js:73:57639)
+    at answer (assets://tvbox/prelude.js:438:50)
+    at call (assets://tvbox/prelude.js:412:50)
+    at <eval> (<call>:1:8)
+
+
+===== drpy_js_大米星球[V2]
+影视 | 大米星球[V2] · javascript · category · device iphone
+QuickJS-ng 0.17 (the app's engine), 256 MB heap, 12 MB stack, 60 s per call
+[log] init
+[log] {"User-Agent":"Mozilla/5.0 (Linux; Android 11; Pixel 5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.91 Mobile Safari/537.36","Referer":"http://127.0.0.1:44599"}
+[log] request:http://127.0.0.1:44599/js/%E5%A4%A7%E7%B1%B3%E6%98%9F%E7%90%83[V2].js|method:GET|body:
+[log] 检测到hostJs,准备执行...
+[log] https://www.dmxq.vip
+[log] {"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/95.0.4638.54 Safari/537.36","Referer":"https://www.dmxq.vip"}
+[log] request:https://www.dmxq.vip|method:GET|body:
+[log] 
+[log] init_test发生错误:Invalid URL: /detail?vod_id=fyid
+[log] video?tid=1&class=&area=&lang=&letter=&year=&by=&limit=20&pg=1
+[log] {"User-Agent":"okhttp/4.1.0","Referer":"/api.php/app//undefined"}
+[log] request:/api.php/app//undefined|method:GET|body:
+[log]     at __host (native)
+    at request (assets://tvbox/prelude.js:221:59)
+    at request (http://127.0.0.1:44599/lib/drpy2.min.js:73:23553)
+    at <eval> (<input>:11:34)
+    at categoryParse (http://127.0.0.1:44599/lib/drpy2.min.js:73:32483)
+    at category (http://127.0.0.1:44599/lib/drpy2.min.js:73:57639)
+    at answer (assets://tvbox/prelude.js:438:50)
+    at call (assets://tvbox/prelude.js:412:50)
+    at <eval> (<call>:1:8)
+
+✗ InternalError: Only HTTP and HTTPS script requests are supported
+  TAIL| [log]
+  TAIL| [log] init_test发生错误:Invalid URL: /detail?vod_id=fyid
+  TAIL| [log] video?tid=1&class=&area=&lang=&letter=&year=&by=&limit=20&pg=1
+  TAIL| [log] {"User-Agent":"okhttp/4.1.0","Referer":"/api.php/app//undefined"}
+  TAIL| [log] request:/api.php/app//undefined|method:GET|body:
+  TAIL| [log]     at __host (native)
+  TAIL| at request (assets://tvbox/prelude.js:221:59)
+  TAIL| at request (http://127.0.0.1:44599/lib/drpy2.min.js:73:23553)
+  TAIL| at <eval> (<input>:11:34)
+  TAIL| at categoryParse (http://127.0.0.1:44599/lib/drpy2.min.js:73:32483)
+  TAIL| at category (http://127.0.0.1:44599/lib/drpy2.min.js:73:57639)
+  TAIL| at answer (assets://tvbox/prelude.js:438:50)
+  TAIL| at call (assets://tvbox/prelude.js:412:50)
+  TAIL| at <eval> (<call>:1:8)
+[log] init
+[log] {"User-Agent":"Mozilla/5.0 (Linux; Android 11; Pixel 5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.91 Mobile Safari/537.36","Referer":"http://127.0.0.1:44599"}
+[log] request:http://127.0.0.1:44599/js/%E5%A4%A7%E7%B1%B3%E6%98%9F%E7%90%83[V2].js|method:GET|body:
+[log] 检测到hostJs,准备执行...
+[log] https://www.dmxq.vip
+[log] {"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/95.0.4638.54 Safari/537.36","Referer":"https://www.dmxq.vip"}
+[log] request:https://www.dmxq.vip|method:GET|body:
+[log] 
+[log] init_test发生错误:Invalid URL: /detail?vod_id=fyid
+[log] video?tid=1&class=&area=&lang=&letter=&year=&by=&limit=20&pg=1
+[log] {"User-Agent":"okhttp/4.1.0","Referer":"/api.php/app//undefined"}
+[log] request:/api.php/app//undefined|method:GET|body:
+[log]     at __host (native)
+    at request (assets://tvbox/prelude.js:221:59)
+    at request (http://127.0.0.1:44599/lib/drpy2.min.js:73:23553)
+    at <eval> (<input>:11:34)
+    at categoryParse (http://127.0.0.1:44599/lib/drpy2.min.js:73:32483)
+    at category (http://127.0.0.1:44599/lib/drpy2.min.js:73:57639)
+    at answer (assets://tvbox/prelude.js:438:50)
+    at call (assets://tvbox/prelude.js:412:50)
+    at <eval> (<call>:1:8)
+
+
