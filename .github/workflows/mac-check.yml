@@ -63,9 +63,16 @@ jobs:
         continue-on-error: true
         run: |
           set +e
-          { MPV_SLICES=macos-arm64 Scripts/build-apple-mpv.sh && Scripts/build-apple-aether.sh && Scripts/build-java-host.sh && Scripts/build-script-host.sh && Scripts/build-python-host.sh; } > build/hosts.log 2>&1 </dev/null; echo "hosts $?" > out/5-mac-app.txt
+          mkdir -p build; : > out/5-mac-app.txt
+          export JAVA_HOME="$(/usr/libexec/java_home -v 19 2>/dev/null || /usr/libexec/java_home 2>/dev/null)"; echo "java $JAVA_HOME" >> out/5-mac-app.txt
+          command -v xcodegen >/dev/null || brew install --quiet xcodegen >/dev/null 2>&1
+          for step in Scripts/build-apple-sherpa-onnx.sh "MPV_SLICES=macos-arm64 Scripts/build-apple-mpv.sh" Scripts/build-apple-aether.sh Scripts/build-java-host.sh Scripts/build-script-host.sh Scripts/build-python-host.sh; do
+            echo "== $step" >> build/hosts.log; env $step >> build/hosts.log 2>&1 </dev/null; echo "$step -> $?" >> out/5-mac-app.txt
+          done
+          xcodegen generate >> build/hosts.log 2>&1; echo "xcodegen -> $?" >> out/5-mac-app.txt
           xcodebuild -project TVBox.xcodeproj -scheme TVBox-macOS -destination 'platform=macOS,arch=arm64' -derivedDataPath build/check CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES build > build/app.log 2>&1 </dev/null; code=$?
           { echo "app $code"; grep -E 'error:' build/app.log | sort -u | head -40; tail -3 build/app.log; } >> out/5-mac-app.txt; cat out/5-mac-app.txt
+          mkdir -p build; tail -120 build/hosts.log > out/6-hosts-tail.txt 2>&1; grep -nE 'error|Error|ERROR|fatal|No such|not found|failed' build/hosts.log | head -60 > out/7-hosts-errors.txt 2>&1; tail -80 build/app.log > out/8-app-tail.txt 2>&1
       - name: Keep the results
         if: ${{ always() }}
         run: |
