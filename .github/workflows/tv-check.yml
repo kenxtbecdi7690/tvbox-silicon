@@ -64,7 +64,7 @@ jobs:
           for v in after before; do
             [ $v = before ] && cp .github/tv-check/base/*.swift App/
             rm -rf /tmp/tvqa; mkdir -p /tmp/tvqa out/$v; : > /tmp/tvqa/log.txt
-            bash .github/tv-check/test-tv-ui.sh "$TV_ID" -only-testing:TVUITests/TVDialogUITests > out/$v/test.log 2>&1; echo "exit $?" >> out/$v/test.log
+            bash .github/tv-check/test-tv-ui.sh "$TV_ID" -only-testing:TVUITests/TVDialogUITests > out/$v/test.log 2>&1 && c=0 || c=$?; echo "exit $c" >> out/$v/test.log
             { grep -E 'error:|Test Case|QA tv' out/$v/test.log | grep -v '^objc' | tail -60; tail -5 out/$v/test.log; } | cut -c1-300 > out/$v/run.txt || true; cat out/$v/run.txt
             cp /tmp/tvqa/*.png /tmp/tvqa/log.txt out/$v/ 2>/dev/null || true
           done
