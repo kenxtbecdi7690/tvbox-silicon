@@ -27,7 +27,7 @@
 "Subscription Compatibility" = "配信設定の互換性";
 "Direct live streams and standard JSON sources are supported. The Mac app includes a local JAR runtime; plugin and source compatibility is still being tested." = "ライブ配信の直接 URL と標準 JSON ソースに対応しています。Mac 版には JAR の実行環境が内蔵されています。プラグインと配信ソースの互換性は検証中です。";
 "View All Sources" = "すべてのソースを表示";
-"Updated %@" = "更新日時：%@";
+"Updated %@" = "更新";
 "You can also enter another TVBox JSON subscription URL in Settings." = "設定で別の TVBox JSON 配信設定 URL を入力することもできます。";
 "Subscription" = "配信設定";
 "Note" = "メモ";
