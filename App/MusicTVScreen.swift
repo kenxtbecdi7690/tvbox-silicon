@@ -59,7 +59,7 @@ private struct MusicNativePlayer: UIViewControllerRepresentable {
     @Binding var showsLyrics: Bool
     let video: MusicVideo?
     let revision: String
-    final class Coordinator: NSObject, AVPlayerViewControllerDelegate {
+    @MainActor final class Coordinator: NSObject, AVPlayerViewControllerDelegate {
         var host: UIHostingController<AnyView>?
         weak var store: Store?
         // AVKit asks these when its skipping behavior is `.skipItem` (Left and Right Change Songs).
