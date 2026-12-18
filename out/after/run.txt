@@ -1,0 +1,13 @@
+2026-12-18 22:03:26.138300+0000 TVUITests-Runner[32363:83835] [assertions] failed to observe with mask <BLSXPCBacklightProxyObserverMask: 0x60000000ced0; didUpdateToState: YES; eventsArray: YES> error:<XPC error received on message reply handler (3:BSServiceConnectionErrorDomain) "The operation coul
+Test Case '-[TVUITests.TVDialogUITests testMusicRemoteSkips]' started.
+QA tv music first: Hush Room
+QA tv music after select: Hush Room
+QA tv music after right: Blue Hour
+QA tv music after second right: Still Water
+QA tv music after left: Still Water
+Test Case '-[TVUITests.TVDialogUITests testMusicRemoteSkips]' passed (67.746 seconds).
+
+** TEST SUCCEEDED **
+
+Testing started
+exit 0
