@@ -82,5 +82,29 @@ final class TVDialogUITests: XCTestCase {
         remote.press(.menu); sleep(3); shot("p3-after-second-menu")
         note("profiles left the page: \(!add.exists) state \(app.state.rawValue) after \(Int(Date().timeIntervalSince(start))) s")
     }
+
+    /// Global Search with twenty sources failing: can the remote move down the Unavailable Sources list to its last
+    /// source and the button under it?
+    func testUnavailableSourcesScroll() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-qaSection", "search", "-qaQuery", "测试", "-qaSubscription", "http://127.0.0.1:8777/search.json",
+                               "-qaIsolatedData", "1", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        let remote = XCUIRemote.shared
+        sleep(30); shot("s0-search")
+        let unavailable = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'unavailable'")).firstMatch
+        note("scroll unavailable button: \(unavailable.waitForExistence(timeout: 60)) \(unavailable.exists ? unavailable.label : "-")")
+        guard unavailable.exists else { return }
+        var reached = false
+        for direction in [XCUIRemote.Button.up, .right, .up, .right, .down, .right] where !reached { reached = focus(unavailable, direction, times: 6) }
+        note("scroll unavailable focused: \(reached)")
+        guard reached else { shot("s0b-no-focus"); return }
+        remote.press(.select); sleep(3); shot("s1-list")
+        let last = app.staticTexts["坏源20"], leaveOut = app.buttons["Don't Search These Sources"]
+        note("scroll first shows: \(app.staticTexts["坏源1"].exists) last on screen: \(last.exists && last.isHittable)")
+        for _ in 0..<30 { remote.press(.down); usleep(400_000) }
+        sleep(1); shot("s2-after-downs")
+        note("scroll after downs: last on screen \(last.exists && last.isHittable) leave-out focused \(leaveOut.exists && leaveOut.hasFocus)")
+    }
 }
 #endif
