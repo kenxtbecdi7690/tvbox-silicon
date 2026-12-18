@@ -271,4 +271,22 @@ final class PictureTests: XCTestCase {
         edit.tap(); sleep(3); shot("more-2-editor")
         line("more editor title: \(app.navigationBars.staticTexts.allElementsBoundByIndex.map(\.label))")
     }
+
+    /// #7101: a video playing, its options opened: is Copy Video Address there, and does it copy the address?
+    @MainActor func testCopyVideoAddress() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-qaSection", "home", "-qaSubscription", "http://127.0.0.1:8777/home.json", "-qaPlay", "ok1:1"] + common
+        app.launch(); sleep(30); uncover(app)
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)).tap(); sleep(1)
+        let options = app.descendants(matching: .any)["player.options"].firstMatch
+        line("copy options \(options.exists ? "\(options.frame)" : "not there")")
+        guard options.exists else { shot("copy-0-no-options"); return }
+        options.tap(); sleep(2); shot("copy-1-menu")
+        let copy = app.descendants(matching: .any)["player.copyAddress"].firstMatch
+        for _ in 0..<4 where !(copy.exists && copy.isHittable) { app.swipeUp(); usleep(500_000) }
+        line("copy item \(copy.exists ? "\(copy.frame) \(copy.label)" : "not there")")
+        guard copy.exists else { shot("copy-2-not-there"); return }
+        copy.tap(); sleep(1); shot("copy-2-copied")
+        line("copy after tap: \(copy.exists ? copy.label : "gone") pasteboard: \(UIPasteboard.general.string ?? "nil")")
+    }
 }
