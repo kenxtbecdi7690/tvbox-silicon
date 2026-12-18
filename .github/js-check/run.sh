@@ -18,7 +18,7 @@ one() {
   printf '%s\t%s\t%s\n' "$key" "$c" "$(echo "$o" | tr '\n\t' '  ' | cut -c1-400)"
 }
 export -f one; export SUB
-xargs -a /tmp/sites.txt -d '\n' -P 6 -I{} bash -c 'one "$@"' _ {} > out/1-home.tsv
+[ -n "${FOCUS:-}" ] || xargs -a /tmp/sites.txt -d '\n' -P 6 -I{} bash -c 'one "$@"' _ {} > out/1-home.tsv
 awk -F'\t' '{print $2}' out/1-home.tsv | sort | uniq -c > out/2-codes.txt
 # Sites whose home page gave categories: their first category's first page, and a search.
 python3 - > /tmp/deeper.txt <<'P'
@@ -36,6 +36,11 @@ two() {
   printf '%s\tsearch\t%s\t%s\n' "$key" "$c" "$(echo "$o" | tr '\n\t' '  ' | cut -c1-300)"
 }
 export -f two
-xargs -a /tmp/deeper.txt -d '\n' -P 6 -I{} bash -c 'two "${1%%	*}" "${1#*	}"' _ {} > out/3-deeper.tsv
+[ -n "${FOCUS:-}" ] || xargs -a /tmp/deeper.txt -d '\n' -P 6 -I{} bash -c 'two "${1%%	*}" "${1#*	}"' _ {} > out/3-deeper.tsv
 awk -F'\t' '{print $2, $3}' out/3-deeper.tsv | sort | uniq -c > out/4-deeper-codes.txt; cat out/4-deeper-codes.txt
 cat out/0-count.txt out/2-codes.txt
+# The two sources whose address step gave nothing: their log, to see what the landing page answered.
+for k in 'drpy_js_555电影[V2]' 'drpy_js_大米星球[V2]'; do
+  echo "===== $k" >> out/5-focus.txt
+  timeout 90 node Tools/yingxia-cli/bin/yingxia.mjs run "$SUB" "$k" category 1 --device iphone --timeout 40 --verbose 2>&1 | head -80 | cut -c1-400 >> out/5-focus.txt
+done

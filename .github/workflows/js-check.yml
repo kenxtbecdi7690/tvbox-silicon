@@ -22,7 +22,7 @@ jobs:
           git -C /tmp/gao sparse-checkout set js lib
           Tools/yingxia-cli/native/build.sh build/yingxia-cli/yx-tvscript
       - name: Home page of every site
-        run: .github/js-check/run.sh
+        run: FOCUS=1 .github/js-check/run.sh
       - name: Keep the results
         if: always()
         run: |
