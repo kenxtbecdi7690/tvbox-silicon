@@ -26,6 +26,7 @@ char *TVAppleRuntimeRequest(const char *resources, const char *request) {
 char *TVPythonRequest(const char *resources, const char *request) {
     return strdup("{\"error\":\"Python runtime excluded from isolated UI acceptance\"}");
 }
+void TVAppleRuntimeTrimIfStarted(const char *resourcePath) { (void)resourcePath; }
 C
 cat > "$OUT/project.yml" <<'YAML'
 name: TVUI
