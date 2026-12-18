@@ -4,6 +4,8 @@
 name: Localizations
 
 on:
+  push:
+    branches: [ci/l10n-test]
   pull_request:
     paths:
       - 'Sources/TVCore/Resources/*.lproj/Localizable.strings'
