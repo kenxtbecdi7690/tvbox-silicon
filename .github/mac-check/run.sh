@@ -45,7 +45,7 @@ go() { # name
     -derivedDataPath build/PictureQA/dd -skipPackagePluginValidation -skipMacroValidation ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO build-for-testing > "build/$1.log" 2>&1 </dev/null
   code=$?; say "$1 build: $code"; [ $code = 0 ] || { { grep -E 'error:|Undefined|ld: |referenced from' "build/$1.log" | sort | uniq -c | sort -rn | head -60; tail -25 "build/$1.log"; } | cut -c1-400 >> out/2-run.txt; keep; return 1; }
   limit 240 xcrun simctl bootstatus "$ID" -b > /dev/null 2>&1; say "booted $ID"; sleep 60
-  for t in testWatchNowSwipe testUpNextJump testMoreEditTabBar testCopyVideoAddress; do
+  for t in testWatchNowSwipe testUpNextJump testMoreEditTabBar testCopyVideoAddress testTagsAlways; do
     run "$1" "$t" "$ID"; grep -q "Test Case.*passed" "build/$1-$t.log" || { say "again"; run "$1" "$t" "$ID"; }
   done
   xcrun simctl shutdown "$ID"

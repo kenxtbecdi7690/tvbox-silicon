@@ -289,4 +289,16 @@ final class PictureTests: XCTestCase {
         copy.tap(); sleep(1); shot("copy-2-copied")
         line("copy after tap: \(copy.exists ? copy.label : "gone") pasteboard: \(UIPasteboard.general.string ?? "nil")")
     }
+
+    /// #6850: Always Show Video Tags on, a video playing and the controls left to hide: are the tags still in the corner?
+    @MainActor func testTagsAlways() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-qaSection", "home", "-qaSubscription", "http://127.0.0.1:8777/home.json", "-qaPlay", "ok1:1",
+                               "-player.tagsAlways", "YES", "-player.showsTags", "YES"] + common
+        app.launch(); sleep(30); uncover(app)
+        XCUIDevice.shared.orientation = .landscapeLeft; sleep(3)
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap(); sleep(2); shot("tags-0-controls")
+        sleep(8); shot("tags-1-controls-hidden")
+        XCUIDevice.shared.orientation = .portrait
+    }
 }
