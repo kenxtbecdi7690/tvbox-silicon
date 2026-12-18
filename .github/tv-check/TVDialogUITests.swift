@@ -59,5 +59,28 @@ final class TVDialogUITests: XCTestCase {
             note("remove still there: \(remove.exists) focus: \(remove.exists && remove.hasFocus)")
         }
     }
+
+    /// Probe, nothing fixed yet: Settings › Profiles is a pushed page whose Add Profile asks for a name in an alert. Does
+    /// that alert hang tvOS 27 as the dialogs do (#272)?
+    func testProfilesAddAlert() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-qaSection", "settings", "-qaPage", "profiles", "-qaIsolatedData", "1",
+                               "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        let remote = XCUIRemote.shared
+        sleep(20); shot("p0-page")
+        let add = app.buttons["Add Profile"]
+        note("profiles add listed: \(add.waitForExistence(timeout: 30))")
+        let reached = focus(add, .down, times: 10)
+        note("profiles add focused: \(reached)")
+        guard reached else { return }
+        remote.press(.select); sleep(3); shot("p1-alert")
+        note("profiles alert shown: \(app.alerts.firstMatch.exists) field \(app.textFields.firstMatch.exists)")
+        let start = Date()
+        remote.press(.menu); sleep(3); shot("p2-after-menu")
+        note("profiles add back: \(add.waitForExistence(timeout: 10)) alert gone \(!app.alerts.firstMatch.exists) after \(Int(Date().timeIntervalSince(start))) s")
+        remote.press(.menu); sleep(3); shot("p3-after-second-menu")
+        note("profiles left the page: \(!add.exists) state \(app.state.rawValue) after \(Int(Date().timeIntervalSince(start))) s")
+    }
 }
 #endif
