@@ -3087,6 +3087,8 @@
 "Use 坚果云 (Jianguoyun)" = "使用坚果云";
 "Backups already on the server stay there." = "服务器上已有的备份会保留。";
 "Remove Server? Press Again" = "移除服务器？再按一次";
+"Remove Source? Press Again" = "移除此源？再按一次";
+"Hide These? Press Again" = "隐藏这些源？再按一次";
 "The newest 10 are kept." = "保留最新的 10 份。";
 "Reload" = "重新加载";
 "No backups yet" = "还没有备份";

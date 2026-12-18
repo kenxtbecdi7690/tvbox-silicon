@@ -81,12 +81,14 @@ struct SourceCheckView: View {
         // long list keeps the actionable sources at the top instead of leaving greyed-out rows mixed in (#5745).
         let ordered = shown + failing.filter { isHidden($0) }
         page(check: check, failing: ordered, shown: shown)
+            #if !os(tvOS)
             .confirmationDialog(L10n.text("Hide %lld Sources?", shown.count), isPresented: $confirmsHiding, titleVisibility: .visible) {
                 Button(L10n.text("Hide These")) { setHidden(shown, true) }
                 Button(L10n.text("Cancel"), role: .cancel) {}
             } message: {
                 Text(L10n.text("They stay listed under Hidden Sources at the end of the Sources page, where they can be shown again."))
             }
+            #endif
             // Opening the page the first time starts a check, once the sources have loaded; coming back shows the latest one.
             .task(id: store.subscription == nil) {
                 if store.subscription != nil, !check.running, check.finishedAt == nil { store.checkSources() }
@@ -122,7 +124,10 @@ struct SourceCheckView: View {
                                      busy: againRunning) { store.recheckFailingSources() }
                         .disabled(check.running)
                         .accessibilityIdentifier("sourceCheck.recheck")
-                    TVSettingsAction(title: L10n.text("Hide These"), value: "\(shown.count)") { confirmsHiding = true }
+                    // Two presses rather than a dialog: a confirmation dialog on a pushed tvOS page hangs (#272).
+                    TVSettingsAction(title: L10n.text(confirmsHiding ? "Hide These? Press Again" : "Hide These"), value: "\(shown.count)") {
+                        if confirmsHiding { confirmsHiding = false; setHidden(shown, true) } else { confirmsHiding = true }
+                    }
                         .disabled(check.running || shown.isEmpty)
                         .accessibilityIdentifier("sourceCheck.hideAll")
                     ForEach(failing) { site in

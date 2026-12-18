@@ -250,9 +250,11 @@ struct MusicDownloadedCollectionView: View {
                     .help(L10n.text("Remove from Cache")).accessibilityLabel(L10n.text("Remove from Cache"))
             }
             #endif
+            #if !os(tvOS)
             .confirmationDialog(ContentText.display(collection.title), isPresented: $confirmsRemove, titleVisibility: .visible) {
                 Button(L10n.text("Remove from Cache"), role: .destructive) { library.remove(collection: id); dismiss() }
             }
+            #endif
         } else {
             EmptyResults(symbol: "arrow.down.circle", title: L10n.text("No Cached Songs"), fills: true).screenBackdrop()
         }
@@ -282,8 +284,13 @@ struct MusicDownloadedCollectionView: View {
                 }
                 .disabled(tracks.isEmpty)
                 #if os(tvOS)
-                // Apple TV hides the navigation bar, and the toolbar's trash with it.
-                Button(role: .destructive) { confirmsRemove = true } label: {
+                // Apple TV hides the navigation bar, and the toolbar's trash with it. Asked again in a menu, not a
+                // dialog: a confirmation dialog on a pushed tvOS page hangs (#272).
+                Menu {
+                    Button(role: .destructive) { library.remove(collection: id); dismiss() } label: {
+                        Label(L10n.text("Remove from Cache"), menuIcon: "trash")
+                    }
+                } label: {
                     Label(L10n.text("Remove from Cache"), systemImage: "trash")
                 }
                 .controlButton()

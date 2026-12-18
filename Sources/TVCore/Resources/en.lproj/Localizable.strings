@@ -3087,6 +3087,8 @@
 "Use 坚果云 (Jianguoyun)" = "Use 坚果云 (Jianguoyun)";
 "Backups already on the server stay there." = "Backups already on the server stay there.";
 "Remove Server? Press Again" = "Remove Server? Press Again";
+"Remove Source? Press Again" = "Remove Source? Press Again";
+"Hide These? Press Again" = "Hide These? Press Again";
 "The newest 10 are kept." = "The newest 10 are kept.";
 "Reload" = "Reload";
 "No backups yet" = "No backups yet";

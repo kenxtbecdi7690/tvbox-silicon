@@ -431,9 +431,11 @@ struct LXSourcePage: View {
         let current = store.lxSources.first { $0.id == source.id } ?? source
         let enabled = Binding(get: { current.enabled }, set: { LXSourceLibrary.shared.setEnabled(source.id, $0) })
         page(current, enabled: enabled)
+            #if !os(tvOS)
             .confirmationDialog(L10n.text("Remove “%@”", current.info.name), isPresented: $confirmsRemoval) {
                 Button(L10n.text("Remove"), role: .destructive) { LXSourceLibrary.shared.remove(source.id); dismiss() }
             }
+            #endif
             .task { coolingUntil = await MusicHealth.shared.coolingUntil(prefix: LXMusicProvider.upstream(source) + "|") }
     }
 
@@ -471,7 +473,10 @@ struct LXSourcePage: View {
                 if current.origin != nil {
                     TVSettingsAction(title: L10n.text("Update Source"), busy: updating) { updateSource() }
                 }
-                TVSettingsAction(title: L10n.text("Remove Source"), destructive: true) { confirmsRemoval = true }
+                // Two presses rather than a dialog: a confirmation dialog on a pushed tvOS page hangs (#272).
+                TVSettingsAction(title: L10n.text(confirmsRemoval ? "Remove Source? Press Again" : "Remove Source"), destructive: true) {
+                    if confirmsRemoval { LXSourceLibrary.shared.remove(source.id); dismiss() } else { confirmsRemoval = true }
+                }
             }
         }
         #else

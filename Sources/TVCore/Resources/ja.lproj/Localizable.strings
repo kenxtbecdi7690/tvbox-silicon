@@ -3084,6 +3084,8 @@
 "Use 坚果云 (Jianguoyun)" = "坚果云（Jianguoyun）を使う";
 "Backups already on the server stay there." = "サーバ上のバックアップは残ります。";
 "Remove Server? Press Again" = "サーバを削除？もう一度押す";
+"Remove Source? Press Again" = "ソースを削除？もう一度押す";
+"Hide These? Press Again" = "これらを隠す？もう一度押す";
 "The newest 10 are kept." = "最新の 10 件が残ります。";
 "Reload" = "再読み込み";
 "No backups yet" = "バックアップはまだありません";

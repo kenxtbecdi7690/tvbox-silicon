@@ -3084,6 +3084,8 @@
 "Use 坚果云 (Jianguoyun)" = "Jianguoyun(坚果云) 사용";
 "Backups already on the server stay there." = "서버에 이미 있는 백업은 그대로 유지됩니다.";
 "Remove Server? Press Again" = "서버를 제거할까요? 다시 누르세요";
+"Remove Source? Press Again" = "소스를 제거할까요? 다시 누르세요";
+"Hide These? Press Again" = "이 소스들을 숨길까요? 다시 누르세요";
 "The newest 10 are kept." = "최신 10개가 보관됩니다.";
 "Reload" = "새로고침";
 "No backups yet" = "아직 백업 없음";
