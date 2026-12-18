@@ -20,4 +20,22 @@ one() {
 export -f one; export SUB
 xargs -a /tmp/sites.txt -d '\n' -P 6 -I{} bash -c 'one "$@"' _ {} > out/1-home.tsv
 awk -F'\t' '{print $2}' out/1-home.tsv | sort | uniq -c > out/2-codes.txt
+# Sites whose home page gave categories: their first category's first page, and a search.
+python3 - > /tmp/deeper.txt <<'P'
+import json, re
+for line in open('out/1-home.tsv', encoding='utf-8'):
+    key, code, text = line.rstrip('\n').split('\t', 2)
+    m = re.search(r'"type_id":\s*"([^"]*)"', text)
+    if code == '0' and m: print(key + '\t' + m.group(1))
+P
+two() {
+  local key=$1 tid=$2 o c
+  o=$(timeout 60 node Tools/yingxia-cli/bin/yingxia.mjs run "$SUB" "$key" category "$tid" --device iphone --timeout 30 --raw 2>&1); c=$?
+  printf '%s\tcategory\t%s\t%s\n' "$key" "$c" "$(echo "$o" | tr '\n\t' '  ' | cut -c1-300)"
+  o=$(timeout 60 node Tools/yingxia-cli/bin/yingxia.mjs run "$SUB" "$key" search 繁花 --device iphone --timeout 30 --raw 2>&1); c=$?
+  printf '%s\tsearch\t%s\t%s\n' "$key" "$c" "$(echo "$o" | tr '\n\t' '  ' | cut -c1-300)"
+}
+export -f two
+xargs -a /tmp/deeper.txt -d '\n' -P 6 -I{} bash -c 'two "${1%%	*}" "${1#*	}"' _ {} > out/3-deeper.tsv
+awk -F'\t' '{print $2, $3}' out/3-deeper.tsv | sort | uniq -c > out/4-deeper-codes.txt; cat out/4-deeper-codes.txt
 cat out/0-count.txt out/2-codes.txt
