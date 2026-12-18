@@ -1,0 +1,76 @@
+# Apple TV check on a GitHub Mac: the maintainer's Siri Remote harness (Scripts/test-tv-ui.sh) with a fork-only test.
+# Lives on this branch of the fork only, never in a pull request. Results go to the ci/tv-result branch.
+name: TV check
+on:
+  push:
+    branches: [ci/tv-check]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: tv-check, cancel-in-progress: true }
+jobs:
+  tv:
+    runs-on: xcode-27
+    timeout-minutes: 200
+    env: { AETHER: '0' }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xcode and an Apple TV simulator
+        run: |
+          mkdir -p out /tmp/tvqa; : > /tmp/tvqa/log.txt
+          command -v xcodegen || brew install --quiet xcodegen
+          app=/Applications/Xcode_27.2.app; [ -d "$app" ] || app=$(ls -d /Applications/Xcode_*.app | grep -vi 'beta\|candidate' | sort -V | tail -1); sudo xcode-select -s "$app"
+          xcrun simctl list runtimes | tee out/0-runtimes.txt
+          runtime=$(xcrun simctl list runtimes | grep -E '^tvOS 27' | tail -1 | grep -oE 'com\.apple\.CoreSimulator\.SimRuntime\.[A-Za-z0-9.-]+')
+          xcrun simctl list devicetypes | grep -i 'apple tv' | tee -a out/0-runtimes.txt
+          id=""
+          for type in $(xcrun simctl list devicetypes | grep -i 'apple tv' | grep -oE 'com\.apple\.CoreSimulator\.SimDeviceType\.[A-Za-z0-9.-]+' | sort -r); do
+            echo "try $runtime $type" | tee -a out/0-runtimes.txt
+            id=$(xcrun simctl create "QA TV" "$type" "$runtime" 2>>out/0-runtimes.txt) && break
+            id=""
+          done
+          [ -n "$id" ] || exit 1
+          echo "TV_ID=$id" >> "$GITHUB_ENV"; echo "tv $id" | tee -a out/0-runtimes.txt
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/Library/Caches/tvbox-ffmpeg
+            ~/Library/Caches/tvbox-libass
+            ~/Library/Caches/tvbox-sherpa-onnx
+            ~/Library/Caches/tvbox-mpv
+          key: media-tv-27-${{ hashFiles('Scripts/build-apple-*.sh', 'Vendor/MPV/patches/**') }}
+          restore-keys: |
+            media-sim-27-
+            media-27-
+      - name: Media libraries
+        run: |
+          for part in ffmpeg libass sherpa-onnx; do echo "== $part"; "Scripts/build-apple-$part.sh" 2>&1 | tail -20; done > out/1-libraries.txt 2>&1
+          MPV_SLICES=tvos-simulator Scripts/build-apple-mpv.sh >> out/1-libraries.txt 2>&1; echo "mpv $?" >> out/1-libraries.txt; tail -5 out/1-libraries.txt
+      - uses: actions/cache/save@v4
+        if: ${{ always() }}
+        continue-on-error: true
+        with:
+          path: |
+            ~/Library/Caches/tvbox-ffmpeg
+            ~/Library/Caches/tvbox-libass
+            ~/Library/Caches/tvbox-sherpa-onnx
+            ~/Library/Caches/tvbox-mpv
+          key: media-tv-27-${{ hashFiles('Scripts/build-apple-*.sh', 'Vendor/MPV/patches/**') }}
+      - name: The dialog on a pushed page, with the remote
+        timeout-minutes: 120
+        run: |
+          nohup python3 -m http.server 8777 --bind 127.0.0.1 --directory .github/tv-check </dev/null >/dev/null 2>&1 &
+          xcrun simctl boot "$TV_ID" || true; xcrun simctl bootstatus "$TV_ID" -b >/dev/null 2>&1 || true
+          for v in after before; do
+            [ $v = before ] && cp .github/tv-check/base/*.swift App/
+            rm -rf /tmp/tvqa; mkdir -p /tmp/tvqa out/$v; : > /tmp/tvqa/log.txt
+            bash .github/tv-check/test-tv-ui.sh "$TV_ID" -only-testing:TVUITests/TVDialogUITests > out/$v/test.log 2>&1; echo "exit $?" >> out/$v/test.log
+            { grep -E 'error:|Test Case|QA tv' out/$v/test.log | grep -v '^objc' | tail -60; tail -5 out/$v/test.log; } | cut -c1-300 > out/$v/run.txt; cat out/$v/run.txt
+            cp /tmp/tvqa/*.png /tmp/tvqa/log.txt out/$v/ 2>/dev/null || true
+          done
+      - name: Keep the results
+        if: ${{ always() }}
+        run: |
+          echo "job: ${{ job.status }} · commit ${GITHUB_SHA}" > out/result.txt
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git checkout --orphan ci/tv-result; git rm -rfq --cached . ; git add -f out; git commit -qm "TV check of ${GITHUB_SHA}"; git push -fq origin ci/tv-result
