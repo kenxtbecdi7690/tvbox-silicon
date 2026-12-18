@@ -119,6 +119,9 @@ final class TVDialogUITests: XCTestCase {
         let titles = ["Hush Room", "Blue Hour", "Still Water", "Glass Tide", "Soft Focus"]
         func showing() -> String { titles.filter { app.staticTexts[$0].exists }.joined(separator: ",") }
         note("music first: \(showing())")
+        // A real remote's first click shows the transport bar; Left and Right work on it.
+        remote.press(.select); sleep(2); shot("m0b-after-select")
+        note("music after select: \(showing())")
         remote.press(.right); sleep(4); shot("m1-after-right")
         note("music after right: \(showing())")
         remote.press(.right); sleep(4); shot("m2-after-second-right")
