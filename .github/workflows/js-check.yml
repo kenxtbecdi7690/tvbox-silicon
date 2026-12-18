@@ -1,0 +1,31 @@
+# Runs public TVBox JS sources in the app's QuickJS bridge on a GitHub Linux machine. Lives on this branch of the fork
+# only, never in a pull request. Results go to the ci/js-result branch.
+name: JS check
+on:
+  push:
+    branches: [ci/js-check]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: js-check, cancel-in-progress: true }
+jobs:
+  js:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Sources and helper
+        run: |
+          git clone -q --depth 1 --filter=blob:limit=2m --sparse https://github.com/gaotianliuyun/gao /tmp/gao
+          git -C /tmp/gao sparse-checkout set js lib
+          Tools/yingxia-cli/native/build.sh build/yingxia-cli/yx-tvscript
+      - name: Home page of every site
+        run: .github/js-check/run.sh
+      - name: Keep the results
+        if: always()
+        run: |
+          git config user.name ci; git config user.email ci@localhost
+          export GIT_INDEX_FILE=$PWD/.git/keep-index; git add -f out
+          c=$(git commit-tree "$(git write-tree)" -m "JS check of $GITHUB_SHA"); git push -fq origin "$c:refs/heads/ci/js-result"
