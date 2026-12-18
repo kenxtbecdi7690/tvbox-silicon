@@ -1,0 +1,1 @@
+{"sites": [{"key": "qa", "name": "QA 源", "type": 1, "api": "http://127.0.0.1:8777/api", "searchable": 1}], "lives": []}

@@ -1,0 +1,56 @@
+name: PictureQA
+options: { deploymentTarget: { iOS: '26.0' } }
+packages:
+  TVCore: { path: ../../Packages/TVCore }
+targets:
+  PictureQA:
+    type: application
+    platform: iOS
+    sources:
+      - path: ../../App
+      - path: ../../website/public/releases.json
+        buildPhase: resources
+      - path: ../../Config/iOS/Assets.xcassets
+      - path: ../../Config/AppIcons.xcassets
+      - path: ../../Widgets/Shared
+      - path: ../../Widgets/Resources
+      - path: ../../Runtime/AppleRuntime/Native/ApplePython.c
+      - path: ../../.github/mac-check/stub.c
+    dependencies:
+      - package: TVCore
+      - package: TVCore
+        product: WidgetData
+    settings:
+      SWIFT_VERSION: '6.0'
+      OTHER_SWIFT_FLAGS: $(inherited) -Xfrontend -disable-dynamic-actor-isolation
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG NO_AETHER
+      PRODUCT_BUNDLE_IDENTIFIER: com.tvbox.yingxia.qa.pictures
+      TARGETED_DEVICE_FAMILY: '1,2'
+      ARCHS: arm64
+      ENABLE_DEBUG_DYLIB: NO
+      ENABLE_USER_SCRIPT_SANDBOXING: NO
+      OTHER_LDFLAGS: $(inherited) -lc++ -lz -liconv
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Picture QA
+        CFBundleShortVersionString: '99.0'
+        CFBundleVersion: '9999'
+        CFBundleLocalizations: [en, zh-Hans, zh-Hant, ja]
+        UILaunchScreen: {}
+        UIBackgroundModes: [audio, fetch]
+        BGTaskSchedulerPermittedIdentifiers: [$(PRODUCT_BUNDLE_IDENTIFIER).downloads.*, $(PRODUCT_BUNDLE_IDENTIFIER).followrefresh]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        NSAppTransportSecurity: { NSAllowsArbitraryLoads: true }
+  PictureQATests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [{ path: ../../.github/mac-check/ui }]
+    dependencies: [{ target: PictureQA }]
+    settings: { SWIFT_VERSION: '6.0', PRODUCT_BUNDLE_IDENTIFIER: com.tvbox.yingxia.qa.pictures-tests, GENERATE_INFOPLIST_FILE: YES }
+schemes:
+  PictureQA:
+    build: { targets: { PictureQA: all, PictureQATests: [test] } }
+    test: { targets: [PictureQATests] }

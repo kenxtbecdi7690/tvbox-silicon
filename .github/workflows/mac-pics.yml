@@ -1,0 +1,75 @@
+# Compiles the Swift of a change on a GitHub Mac and runs its tests. Lives on this branch of the fork only, never in a
+# pull request. Results go to the run's summary and to the ci/mac-pics-result branch.
+name: Mac pictures
+on:
+  push:
+    branches: [ci/mac-pics]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: mac-pics, cancel-in-progress: true }
+jobs:
+  mac:
+    runs-on: xcode-27
+    timeout-minutes: 280
+    env: { MPV_SLICES: ios-simulator, VERIFY_DIRECT: '1', AETHER: '0' }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Choose the newest Xcode
+        run: |
+          mkdir -p out
+          command -v uv || brew install --quiet uv
+          app=/Applications/Xcode_27.2.app; [ -d "$app" ] || app=$(ls -d /Applications/Xcode_*.app | grep -vi 'beta\|candidate' | sort -V | tail -1); sudo xcode-select -s "$app"
+          { sw_vers; xcodebuild -version; swift --version; } 2>&1 | tee out/0-tools.txt
+      - uses: actions/cache/restore@v4
+        id: media
+        with:
+          path: |
+            ~/Library/Caches/tvbox-ffmpeg
+            ~/Library/Caches/tvbox-libass
+            ~/Library/Caches/tvbox-sherpa-onnx
+            ~/Library/Caches/tvbox-mpv
+          key: media-sim-27-${{ hashFiles('Scripts/build-apple-*.sh', 'Vendor/MPV/patches/**') }}
+          restore-keys: media-27-
+      - name: Media libraries
+        run: |
+          set -o pipefail
+          for part in ffmpeg libass sherpa-onnx mpv; do echo "== $part"; "Scripts/build-apple-$part.sh" 2>&1 | tail -40; done 2>&1 | tee out/1-libraries.txt
+      - uses: actions/cache/save@v4
+        if: ${{ steps.media.outputs.cache-hit != 'true' }}
+        with:
+          path: |
+            ~/Library/Caches/tvbox-ffmpeg
+            ~/Library/Caches/tvbox-libass
+            ~/Library/Caches/tvbox-sherpa-onnx
+            ~/Library/Caches/tvbox-mpv
+          key: media-sim-27-${{ hashFiles('Scripts/build-apple-*.sh', 'Vendor/MPV/patches/**') }}
+      - name: Changes before and after, in the simulators
+        timeout-minutes: 165
+        run: bash .github/mac-check/run.sh; cat out/2-run.txt
+      - name: Episode number tests
+        if: ${{ false }}
+        timeout-minutes: 35
+        continue-on-error: true
+        run: |
+          set +e
+          MPV_SLICES=macos-arm64 Scripts/build-apple-mpv.sh > out/4-mpv.txt 2>&1
+          swift test --filter 'CatalogDanmaku|catalogAutomaticDanmaku|EpisodeNumberSpeed|episodeNumbersRead' > out/4-music-full.txt 2>&1 </dev/null; code=$?
+          { echo "exit $code"; grep -E 'error:|✘|Test run with' out/4-music-full.txt | tail -40; } > out/4-music.txt; cat out/4-music.txt; exit $code
+      - name: Build the Mac app with the changes
+        if: ${{ false }}
+        timeout-minutes: 45
+        continue-on-error: true
+        run: |
+          set +e
+          git checkout -- App
+          { MPV_SLICES=macos-arm64 Scripts/build-apple-mpv.sh && Scripts/build-apple-aether.sh && Scripts/build-java-host.sh && Scripts/build-script-host.sh && Scripts/build-python-host.sh; } > build/hosts.log 2>&1 </dev/null; echo "hosts $?" > out/5-mac-app.txt
+          xcodebuild -project TVBox.xcodeproj -scheme TVBox-macOS -destination 'platform=macOS,arch=arm64' -derivedDataPath build/check CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES build > build/app.log 2>&1 </dev/null; code=$?
+          { echo "app $code"; grep -E 'error:' build/app.log | sort -u | head -40; tail -3 build/app.log; } >> out/5-mac-app.txt; cat out/5-mac-app.txt
+      - name: Keep the results
+        if: ${{ always() }}
+        run: |
+          echo "job: ${{ job.status }} · commit ${GITHUB_SHA}" > out/result.txt
+          for file in out/*.txt; do { echo "### $file"; echo '```'; tail -40 "$file"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"; done
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git checkout --orphan ci/mac-pics-result; git rm -rfq --cached . ; git add -f out; git commit -qm "Mac check of ${GITHUB_SHA}"; git push -fq origin ci/mac-pics-result

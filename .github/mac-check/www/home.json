@@ -1,0 +1,1 @@
+{"sites": [{"key": "ok1", "name": "测试源1", "type": 1, "api": "http://127.0.0.1:8777/api", "searchable": 1}, {"key": "ok2", "name": "测试源2", "type": 1, "api": "http://127.0.0.1:8777/api", "searchable": 1}, {"key": "ok3", "name": "测试源3", "type": 1, "api": "http://127.0.0.1:8777/api", "searchable": 1}], "lives": [{"name": "测试直播", "type": 0, "url": "http://127.0.0.1:8777/live.m3u"}]}

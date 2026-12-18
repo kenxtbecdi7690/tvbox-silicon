@@ -233,7 +233,11 @@ private struct WatchNowPhoneBackdrop: View {
                                  trailer: nil, playsTrailer: false, heroCover: true, coverFailed: state.coverFailed,
                                  // The portrait hero (a phone held upright) shows the whole cover; the wide one (sideways, the Mac) as before.
                                  fitsWidth: height > width)
-                    .id(state.selected).transition(.opacity)
+                    .id(state.selected)
+                    // The next cover fades in over the last one, which goes once it is covered: both fading at once
+                    // let the page's own background through halfway, a white flash between two covers in Light Mode
+                    // (#7840). Discover's hero never lets it through either.
+                    .transition(.asymmetric(insertion: .opacity, removal: .opacity.animation(.linear(duration: 0.01).delay(0.35))))
             }
         }
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.35), value: state.selected)
