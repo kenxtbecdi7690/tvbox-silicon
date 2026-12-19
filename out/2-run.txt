@@ -1,0 +1,45 @@
+23:50:49 xcodegen 0
+23:50:54 iphone 05C22DCA-6EC8-42A1-8643-809849D2E8EC small E0512A00-C77B-4564-9BF2-EE24E6EBFC23 ipad 85A84C82-EE92-4D03-9047-DA9CD73E095D
+23:50:58 after build starts
+23:59:51 after build: 0
+00:01:21 booted 05C22DCA-6EC8-42A1-8643-809849D2E8EC
+00:08:02 after testWatchNowSwipe: 0 passed 1
+QA edit closed a page with 好
+QA edit watch hero (183.0, 571.0, 18.0, 24.0)
+00:22:26 after testUpNextJump: 0 passed 1
+QA edit upnext at first: ["Soft Focus@251", "Night Line@309", "Red Drift@367", "Paper Moon@425", "Low Sun@483", "Salt Air@541"]
+QA edit upnext scrolled: ["Paper Moon@251", "Low Sun@309", "Salt Air@367", "Neon Rain@425", "Slow Bloom@483", "Hush Room 2@541"]
+QA edit upnext choose Hush Room 2
+QA edit upnext after choosing: ["Still Water 2@251", "Glass Tide 2@309", "Soft Focus 2@367", "Night Line 2@425", "Red Drift 2@483", "Paper Moon 2@541"]
+00:25:58 after testMoreEditTabBar: 0 passed 1
+QA edit closed a page with 好
+QA edit more menu (346.0, 66.0, 36.0, 36.0)
+QA edit more edit item not there
+00:28:07 after testCopyVideoAddress: 0 passed 1
+QA edit copy options (342.0, 78.0, 44.0, 44.0)
+QA edit copy item (136.0, 252.0, 250.0, 42.0) 拷贝视频地址
+2026-12-19 00:28:01.006986+0000 PictureQATests-Runner[59144:160041] [Pasteboard] ...requesting item failed with error: Error Domain=PBErrorDomain Code=13 "Operation not authorized." UserInfo={NSLocalizedDescription=Opera
+QA edit copy after tap: gone pasteboard: nil
+00:30:03 after testTagsAlways: 0 passed 1
+00:30:56 before build starts
+00:35:14 before build: 0
+00:36:36 booted 05C22DCA-6EC8-42A1-8643-809849D2E8EC
+00:42:03 before testWatchNowSwipe: 0 passed 1
+QA edit closed a page with 好
+QA edit watch hero (183.0, 571.0, 18.0, 24.0)
+00:44:32 before testUpNextJump: 65 passed 0
+/Users/runner/work/tvbox-silicon/tvbox-silicon/.github/mac-check/ui/PictureTests.swift:237: error: -[PictureQATests.PictureTests testUpNextJump] : Failed to get background assertion for target app with pid 85474: Timed o
+00:44:34 again
+00:56:33 before testUpNextJump: 0 passed 1
+QA edit upnext at first: ["Glass Tide@251", "Soft Focus@309", "Night Line@367", "Red Drift@425", "Paper Moon@483", "Low Sun@541"]
+QA edit upnext scrolled: ["Night Line@251", "Red Drift@309", "Paper Moon@367", "Low Sun@425", "Salt Air@483", "Neon Rain@541"]
+QA edit upnext choose Neon Rain
+QA edit upnext after choosing: ["Blue Hour 2@251", "Still Water 2@309", "Glass Tide 2@367", "Soft Focus 2@425", "Night Line 2@483", "Red Drift 2@541"]
+00:59:09 before testMoreEditTabBar: 0 passed 1
+QA edit closed a page with 好
+QA edit more menu (346.0, 66.0, 36.0, 36.0)
+QA edit more edit item not there
+01:01:05 before testCopyVideoAddress: 0 passed 1
+QA edit copy options (342.0, 78.0, 44.0, 44.0)
+QA edit copy item not there
+01:02:46 before testTagsAlways: 0 passed 1

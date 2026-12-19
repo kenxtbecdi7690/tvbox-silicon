@@ -1,0 +1,42 @@
+.github/mac-check/frames.swift:12:39: warning: 'duration' was deprecated in macOS 13.0: Use load(.duration) instead [#DeprecatedDeclaration]
+10 | generator.requestedTimeToleranceAfter = .zero
+11 | generator.maximumSize = CGSize(width: 120, height: 260)
+12 | let duration = CMTimeGetSeconds(asset.duration)
+   |                                       `- warning: 'duration' was deprecated in macOS 13.0: Use load(.duration) instead [#DeprecatedDeclaration]
+13 | print("== \(url.lastPathComponent) \(String(format: "%.2f", duration)) s")
+14 | 
+
+IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+.github/mac-check/frames.swift:36:35: warning: 'copyCGImage(at:actualTime:)' was deprecated in macOS 15.0: Use generateCGImageAsynchronouslyForTime:completionHandler: instead [#DeprecatedDeclaration]
+34 | var time = 0.0, last = -1.0, peak = 0.0, peakAt = 0.0
+35 | while time < duration {
+36 |     if let image = try? generator.copyCGImage(at: CMTime(seconds: time, preferredTimescale: 600), actualTime: nil) {
+   |                                   `- warning: 'copyCGImage(at:actualTime:)' was deprecated in macOS 15.0: Use generateCGImageAsynchronouslyForTime:completionHandler: instead [#DeprecatedDeclaration]
+37 |         let share = whiteShare(image)
+38 |         if abs(share - last) > 0.02 { print(String(format: "%.2f s  white %.0f%%", time, share * 100)); last = share }
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+== testWatchNowSwipe.mov 9.78 s
+0.00 s  white 4%
+peak white 4% at 6.30 s
+.github/mac-check/frames.swift:12:39: warning: 'duration' was deprecated in macOS 13.0: Use load(.duration) instead [#DeprecatedDeclaration]
+10 | generator.requestedTimeToleranceAfter = .zero
+11 | generator.maximumSize = CGSize(width: 120, height: 260)
+12 | let duration = CMTimeGetSeconds(asset.duration)
+   |                                       `- warning: 'duration' was deprecated in macOS 13.0: Use load(.duration) instead [#DeprecatedDeclaration]
+13 | print("== \(url.lastPathComponent) \(String(format: "%.2f", duration)) s")
+14 | 
+
+IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+.github/mac-check/frames.swift:36:35: warning: 'copyCGImage(at:actualTime:)' was deprecated in macOS 15.0: Use generateCGImageAsynchronouslyForTime:completionHandler: instead [#DeprecatedDeclaration]
+34 | var time = 0.0, last = -1.0, peak = 0.0, peakAt = 0.0
+35 | while time < duration {
+36 |     if let image = try? generator.copyCGImage(at: CMTime(seconds: time, preferredTimescale: 600), actualTime: nil) {
+   |                                   `- warning: 'copyCGImage(at:actualTime:)' was deprecated in macOS 15.0: Use generateCGImageAsynchronouslyForTime:completionHandler: instead [#DeprecatedDeclaration]
+37 |         let share = whiteShare(image)
+38 |         if abs(share - last) > 0.02 { print(String(format: "%.2f s  white %.0f%%", time, share * 100)); last = share }
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+== testWatchNowSwipe.mov 5.57 s
+0.00 s  white 4%
+peak white 4% at 1.33 s

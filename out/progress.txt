@@ -1,0 +1,36 @@
+01:03:04
+7601 build/after-testCopyVideoAddress.log
+5106 build/after-testMoreEditTabBar.log
+5346 build/after-testTagsAlways.log
+112036 build/after-testUpNextJump.log
+6515 build/after-testWatchNowSwipe.log
+2248218 build/after.log
+7557 build/before-testCopyVideoAddress.log
+5106 build/before-testMoreEditTabBar.log
+5346 build/before-testTagsAlways.log
+112629 build/before-testUpNextJump.log
+6668 build/before-testWatchNowSwipe.log
+206780 build/before.log
+188 build/xcodegen.log
+555) seconds
+2026-12-19 01:02:42.346 xcodebuild[26738:323403] [MT] IDETestOperationsObserverDebug: 80.206 elapsed -- Testing started completed.
+2026-12-19 01:02:42.346 xcodebuild[26738:323403] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-19 01:02:42.346 xcodebuild[26738:323403] [MT] IDETestOperationsObserverDebug: 80.206 sec, +80.206 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/tvbox-silicon/tvbox-silicon/build/PictureQA/dd/Logs/Test/Test-PictureQA-2026.12.19_01-01-21-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
+
+ %CPU  ELAPSED COMM
+ 19.0    00:11 /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend
+ 16.8 01:13:27 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/provjobd2643848596
+ 14.9 01:14:03 /System/Library/PrivateFrameworks/AppleMediaServicesUI.framework/amsengagementd
+  2.4 01:14:35 /usr/libexec/runningboardd
+  1.1 01:14:27 /usr/libexec/trustd
+  1.0 01:12:06 bash
+  0.7 01:14:19 /System/Library/PrivateFrameworks/GeoServices.framework/Versions/A/XPCServices/com.apple.geod.xpc/Contents/MacOS/com.apple.geod
+ps: stdout: Broken pipe
+ 1:03  up  1:15, 1 user, load averages: 110.31 127.35 189.82
