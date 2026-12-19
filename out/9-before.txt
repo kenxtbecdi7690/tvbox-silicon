@@ -1,0 +1,17 @@
+error: SwiftCompile normal arm64 /Users/runner/work/tvbox-silicon/tvbox-silicon/Tests/TVCoreTests/SourceTitleMatchTests.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/tvbox-silicon
+/Users/runner/work/tvbox-silicon/tvbox-silicon/Tests/TVCoreTests/SourceTitleMatchTests.swift:46:93: [1;31merror: [1;39mextra argument 'numberedSeasons' in call[0;0m
+   [0;36m|[0;0m                                                                                       `- [1;31merror: [1;39mextra argument 'numberedSeasons' in call[0;0m
+/Users/runner/work/tvbox-silicon/tvbox-silicon/Tests/TVCoreTests/SourceTitleMatchTests.swift:48:23: [1;31merror: [1;39mcannot infer key path type from context; consider explicitly specifying a root type[0;0m
+   [0;36m|[0;0m                       `- [1;31merror: [1;39mcannot infer key path type from context; consider explicitly specifying a root type[0;0m
+/Users/runner/work/tvbox-silicon/tvbox-silicon/Tests/TVCoreTests/SourceTitleMatchTests.swift:49:23: [1;31merror: [1;39mcannot infer key path type from context; consider explicitly specifying a root type[0;0m
+   [0;36m|[0;0m                       `- [1;31merror: [1;39mcannot infer key path type from context; consider explicitly specifying a root type[0;0m
+/Users/runner/work/tvbox-silicon/tvbox-silicon/Tests/TVCoreTests/SourceTitleMatchTests.swift:52:30: [1;31merror: [1;39mtype 'SourceTitleMatch' has no member 'numberedSeason'[0;0m
+   [0;36m|[0;0m                              `- [1;31merror: [1;39mtype 'SourceTitleMatch' has no member 'numberedSeason'[0;0m
+/Users/runner/work/tvbox-silicon/tvbox-silicon/Tests/TVCoreTests/SourceTitleMatchTests.swift:53:30: [1;31merror: [1;39mtype 'SourceTitleMatch' has no member 'numberedSeason'[0;0m
+   [0;36m|[0;0m                              `- [1;31merror: [1;39mtype 'SourceTitleMatch' has no member 'numberedSeason'[0;0m
+/Users/runner/work/tvbox-silicon/tvbox-silicon/Tests/TVCoreTests/SourceTitleMatchTests.swift:54:30: [1;31merror: [1;39mtype 'SourceTitleMatch' has no member 'numberedSeason'[0;0m
+   [0;36m|[0;0m                              `- [1;31merror: [1;39mtype 'SourceTitleMatch' has no member 'numberedSeason'[0;0m
+/Users/runner/work/tvbox-silicon/tvbox-silicon/Tests/TVCoreTests/SourceTitleMatchTests.swift:55:30: [1;31merror: [1;39mtype 'SourceTitleMatch' has no member 'numberedSeason'[0;0m
+   [0;36m|[0;0m                              `- [1;31merror: [1;39mtype 'SourceTitleMatch' has no member 'numberedSeason'[0;0m
+error: Build failed
+error: fatalError

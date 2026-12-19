@@ -1,0 +1,9 @@
+✔ Test sourceTitleMatchKeepsOnlyTheWork() passed after 0.024 seconds.
+✔ Test sourceTitleMatchTreatsAFirstSeasonAsTheWork() passed after 0.024 seconds.
+✔ Test tmdbDetailsDecodeTheirOtherNames() passed after 0.024 seconds.
+✔ Test sourceTitleMatchReadsTheYear() passed after 0.024 seconds.
+✔ Test sourceTitleMatchWidensToTMDBsOtherNames() passed after 0.024 seconds.
+✔ Test sourceTitleMatchRanksYearThenSourceOrder() passed after 0.024 seconds.
+✔ Test sourceTitleMatchWithoutAYearKeepsTheSourceOrder() passed after 0.024 seconds.
+✔ Test sourceTitleMatchReadsABareSeasonNumberForASeries() passed after 0.025 seconds.
+✔ Test run with 8 tests in 0 suites passed after 0.026 seconds.
